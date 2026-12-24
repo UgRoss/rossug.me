@@ -49,6 +49,18 @@ That build does not wait for GitHub Actions, so a rule on `main` has to require
 the `validate` check. Without it, a failing change could still be merged and
 deployed.
 
+## Security
+
+- **Dependencies:** `pnpm-workspace.yaml` refuses versions published in the last
+  7 days, versions whose proof of origin got weaker, and install scripts that
+  are not listed. CI and Cloudflare install under the same rules. Dependabot
+  waits 7 days too.
+- **Pages:** Astro writes a content security policy into every page, with a hash
+  for each inline script. A new third-party script, image host or embed has to
+  be allowed in `astro.config.ts` first. Astro warns that Shiki does not work
+  with it; allowing style attributes takes care of that.
+- **Headers:** `public/_headers` covers what a page can't set for itself.
+
 ## Not used, on purpose
 
 - **React and Tailwind:** see the decision records.

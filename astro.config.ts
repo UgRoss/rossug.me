@@ -42,6 +42,26 @@ export default defineConfig({
 	markdown: {
 		shikiConfig: { theme: 'css-variables', transformers: [codeBlock] },
 	},
+	// Only the site's own scripts run. Astro adds a hash for each inline one.
+	security: {
+		csp: {
+			directives: [
+				"default-src 'none'",
+				"base-uri 'none'",
+				"connect-src 'self'",
+				"font-src 'self'",
+				"form-action 'none'",
+				"img-src 'self' data:",
+			],
+			// Shiki colours code through style attributes.
+			styleDirective: {
+				resources: [
+					"'self'",
+					{ kind: 'attribute', resource: "'unsafe-inline'" },
+				],
+			},
+		},
+	},
 	site: 'https://rossug.me',
 	trailingSlash: 'always',
 });
