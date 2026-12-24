@@ -54,6 +54,9 @@ const { photos } = Astro.props;
 		background: var(--print);
 		box-shadow: 0 14px 24px -12px rgb(0 0 0 / 35%);
 		color: var(--printFg);
+		transition:
+			rotate 150ms,
+			translate 150ms;
 		rotate: -6deg;
 	}
 
@@ -83,6 +86,20 @@ const { photos } = Astro.props;
 		margin-top: var(--space-2);
 		font: var(--text-xs) / 1.4 var(--font-mono);
 		white-space: nowrap;
+	}
+
+	@media (hover: hover) {
+		figure:hover {
+			z-index: 1;
+			rotate: 0deg;
+			translate: 0 -4px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		figure {
+			transition: none;
+		}
 	}
 
 	@media (width <= 520px) {

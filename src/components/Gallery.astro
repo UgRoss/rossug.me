@@ -3,6 +3,8 @@ import type { ImageMetadata } from 'astro';
 
 import { Image } from 'astro:assets';
 
+import Icon from './Icon.astro';
+
 interface Props {
 	label: string;
 	photos: {
@@ -54,14 +56,14 @@ const position = (index: number) =>
 			</p>
 			<span class="date position">{position(0)}</span>
 			<button aria-disabled="true" aria-label="Previous photo" type="button">
-				←
+				<Icon symbol="left" />
 			</button>
 			<button
 				aria-disabled={photos.length < 2 ? 'true' : 'false'}
 				aria-label="Next photo"
 				type="button"
 			>
-				→
+				<Icon symbol="right" />
 			</button>
 		</div>
 	)}
@@ -125,6 +127,8 @@ const position = (index: number) =>
 		flex: none;
 		width: 36px;
 		height: 36px;
+		display: grid;
+		place-items: center;
 		padding: 0;
 		border: 0;
 		border-radius: var(--radius-full);

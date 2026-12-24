@@ -56,7 +56,7 @@ test('a note opens and links back', async ({ page }) => {
 	await page.goto('/notes/');
 	await rows(page).first().click();
 	await expect(page.locator('.meta .tag')).toHaveCount(1);
-	await page.getByRole('link', { name: '← Notes' }).click();
+	await page.getByRole('link', { name: 'Back to Notes' }).click();
 	await expect(page).toHaveURL('/notes/');
 });
 

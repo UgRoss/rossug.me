@@ -16,3 +16,17 @@ test('phones show the place without the country', async ({
 	await expect(page.getByText('Jaipur')).toBeVisible();
 	await expect(page.getByText(', India')).toBeVisible({ visible: !isMobile });
 });
+
+test('a photo straightens and lifts under the pointer', async ({
+	isMobile,
+	page,
+}) => {
+	test.skip(isMobile, 'Touch screens have no hover.');
+	await page.goto('/');
+	const photo = page.locator('.photos figure').nth(1);
+	await expect(photo).toHaveCSS('rotate', '3deg');
+	await photo.hover();
+	await expect(photo).toHaveCSS('rotate', '0deg');
+	await expect(photo).toHaveCSS('translate', '0px -4px');
+	await expect(photo).toHaveCSS('z-index', '1');
+});

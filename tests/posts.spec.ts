@@ -11,8 +11,21 @@ test('a post opens from the list and links back', async ({ page }) => {
 	await expect(page).toHaveURL(post);
 	const nav = page.getByRole('navigation', { name: 'Main' });
 	await expect(nav.locator('[aria-current]')).toHaveText('Posts');
-	await page.getByRole('link', { name: '← Posts' }).click();
+	await page.getByRole('link', { name: 'Back to Posts' }).click();
 	await expect(page).toHaveURL('/posts/');
+});
+
+test('the back arrow lines up with its text', async ({ page }) => {
+	await page.goto(post);
+	const back = page.getByRole('link', { name: 'Back to Posts' });
+	const offset = await back.evaluate((link) => {
+		const middle = (box?: DOMRect) => (box ? box.top + box.height / 2 : NaN);
+		return Math.abs(
+			middle(link.querySelector('svg')?.getBoundingClientRect()) -
+				middle(link.querySelector('span')?.getBoundingClientRect()),
+		);
+	});
+	expect(offset).toBeLessThanOrEqual(1);
 });
 
 test('a post shows all its tags', async ({ page }) => {

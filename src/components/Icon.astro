@@ -1,0 +1,39 @@
+---
+interface Props {
+	symbol: 'left' | 'right' | 'theme';
+}
+
+// Drawn, not typed: the font files lack these symbols, so each system would
+// substitute its own, at its own size and height.
+const paths = {
+	left: 'M14 8H2.5M7 3.5 2.5 8 7 12.5',
+	right: 'M2 8h11.5M9 3.5 13.5 8 9 12.5',
+	theme: 'M8 2a6 6 0 1 0 0 12A6 6 0 1 0 8 2Z',
+};
+
+const { symbol } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="0 0 16 16">
+	<path d={paths[symbol]}></path>
+	{symbol === 'theme' && <path class="half" d="M8 2a6 6 0 0 0 0 12Z"></path>}
+</svg>
+
+<style>
+	svg {
+		display: block;
+		flex: none;
+		width: 1em;
+		height: 1em;
+		fill: none;
+		stroke: currentcolor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	.half {
+		fill: currentcolor;
+		stroke: none;
+	}
+</style>
