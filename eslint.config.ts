@@ -14,11 +14,20 @@ export default defineConfig(
 			tseslint.configs.strictTypeChecked,
 			tseslint.configs.stylisticTypeChecked,
 		],
-		files: ['**/*.ts'],
-		languageOptions: { parserOptions: { projectService: true } },
+		files: ['**/*.ts', '**/*.astro'],
+		languageOptions: {
+			parserOptions: { extraFileExtensions: ['.astro'], projectService: true },
+		},
 	},
 	astro.configs.recommended,
 	astro.configs['jsx-a11y-strict'],
+	{
+		// The Astro parser has no projectService support, only project.
+		files: ['**/*.astro'],
+		languageOptions: {
+			parserOptions: { project: true, projectService: false },
+		},
+	},
 	perfectionist.configs['recommended-alphabetical'],
 	{
 		plugins: { 'unused-imports': unusedImports },

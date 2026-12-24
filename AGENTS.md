@@ -20,7 +20,8 @@ read it before adding a dependency.
 
 - Import from `src/` with the `@/` alias. Siblings stay relative.
 - Components are `.astro` files, one per design system component. Browser code
-  goes in typed modules under `src/scripts/`. No UI framework (ADR 0001).
+  goes in typed modules under `src/scripts/`, because ESLint's type-aware rules
+  do not reach inline scripts. No UI framework (ADR 0001).
 - Read collections through helpers that filter drafts, never through
   `getCollection` directly.
 - Content lives in `content/`, not `src/`.
@@ -33,7 +34,9 @@ read it before adding a dependency.
   names match the design system.
 - Colour tokens are `light-dark()` pairs. A new one goes into
   `src/styles/__tests__/contrast.test.ts` too.
-- Light is the default. `data-theme="dark"` on `<html>` switches.
+- The system theme applies unless the visitor picks one, which sets `data-theme`
+  on `<html>`. The design system itself starts light; following the system is a
+  deliberate difference.
 
 ## Docs
 

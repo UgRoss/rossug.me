@@ -43,6 +43,10 @@ Cloudflare's Git integration is connected to this repository. It builds `main`
 and pull requests for the `rossug-me` Worker, using `wrangler.jsonc`. The site is
 not on the `rossug.me` domain yet.
 
+That build does not wait for GitHub Actions, so a rule on `main` has to require
+the `validate` check. Without it, a failing change could still be merged and
+deployed.
+
 ## Not used, on purpose
 
 - **React and Tailwind:** see the decision records.

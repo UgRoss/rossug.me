@@ -6,7 +6,8 @@ learnings and an introduction, built as a static Astro site.
 ## Language
 
 **Post**:
-A long-form, dated piece of writing. Always has a Description.
+A long-form, dated piece of writing. Always has a Description, and has any
+number of Tags, all of them shown.
 _Avoid_: Article, blog entry, blog
 
 **Note**:
@@ -16,7 +17,7 @@ _Avoid_: TIL, TIL item
 
 **Tag**:
 A lowercase label such as `css` or `git`. A Note has exactly one, which is what
-the notes search filters by.
+the notes search filters by. A Post can have several.
 _Avoid_: Category, topic
 
 **Description**:

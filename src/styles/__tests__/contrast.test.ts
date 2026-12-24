@@ -70,6 +70,23 @@ describe('contrast()', () => {
 	});
 });
 
+describe('fixed colours', () => {
+	const fixed = (name: string) => {
+		const value = new RegExp(`--${name}:\\s*(#[0-9a-f]+);`).exec(css)?.[1];
+		if (!value) throw new Error(`Missing fixed token: ${name}`);
+		return value;
+	};
+
+	it.each([
+		['markFg', 'mark'],
+		['printFg', 'print'],
+	])('%s text on %s meets AA', (text, background) => {
+		expect(contrast(fixed(text), fixed(background))).toBeGreaterThanOrEqual(
+			TEXT,
+		);
+	});
+});
+
 describe.each<Theme>(['light', 'dark'])('%s theme', (theme) => {
 	const ratio = (a: string, b: string) =>
 		contrast(token(a, theme), token(b, theme));
