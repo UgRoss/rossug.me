@@ -6,6 +6,8 @@
   "assets": {
     "directory": "./dist",
     "html_handling": "force-trailing-slash",
-    "not_found_handling": "404-page",
+    "not_found_handling": "404-page"
   },
+  // Required by `wrangler preview`, which Cloudflare runs for pull requests.
+  "previews": {}
 }

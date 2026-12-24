@@ -4,6 +4,10 @@
   "plugins": ["prettier-plugin-astro"],
   "overrides": [
     {
+      "files": "*.jsonc",
+      "options": { "trailingComma": "none" }
+    },
+    {
       "files": "*.astro",
       "options": { "parser": "astro" }
     },
