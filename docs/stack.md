@@ -39,9 +39,9 @@ Exact versions are in `package.json`.
 Cloudflare dry run on every pull request and on `main`. Actions are pinned to
 commit SHAs and the workflow only has read access.
 
-Nothing is deployed yet. Deployment and branch previews are added once a
-Cloudflare account and the `rossug.me` domain are connected. They will run in
-the same workflow, so nothing ships without passing the checks.
+Cloudflare's Git integration is connected to this repository. It builds `main`
+and pull requests for the `rossug-me` Worker, using `wrangler.jsonc`. The site is
+not on the `rossug.me` domain yet.
 
 ## Not used, on purpose
 

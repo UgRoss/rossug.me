@@ -7,7 +7,7 @@ import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-	{ ignores: ['dist', '.astro', '.cloudflare'] },
+	{ ignores: ['dist', '.astro', '.wrangler'] },
 	js.configs.recommended,
 	{
 		extends: [

@@ -35,7 +35,6 @@ docs/superpowers/
 docs/internal/
 
 # Cloudflare build output
-.cloudflare/
 .wrangler/
 
 # Playwright output

@@ -21,7 +21,7 @@
     "test:e2e": "playwright test",
     "unused": "knip",
     "links": "linkinator dist --recurse --skip \"^https?://(?!localhost|127\\.0\\.0\\.1)\"",
-    "deploy:check": "cf deploy ./dist --dry-run",
+    "deploy:check": "wrangler deploy --dry-run",
     "validate": "pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm unused && pnpm build && pnpm links",
     "prepare": "lefthook install"
   },
@@ -36,7 +36,6 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
-    "cf": "^1.4.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-astro": "^3.2.3",
@@ -53,6 +52,7 @@
     "stylelint-config-standard": "^41.1.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }
