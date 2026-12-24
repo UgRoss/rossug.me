@@ -1,6 +1,8 @@
 ---
 import '@/styles/global.css';
-import { Font } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+import { Font, getImage } from 'astro:assets';
 
 import Footer from '@/components/Footer.astro';
 import Nav from '@/components/Nav.astro';
@@ -8,16 +10,32 @@ import { THEME_STORAGE_KEY } from '@/scripts/theme';
 
 interface Props {
 	description: string;
+	/** Shown in link previews in place of the site's own card. */
+	image?: ImageMetadata;
 	/** For pages that search engines should not list. */
 	noindex?: boolean;
+	/** Marks the page as an article. */
+	published?: Date;
 	/** Page name; the site name is added to it. Leave out on the home page. */
 	title?: string;
 }
 
 const SITE_NAME = 'Ross Ugryniuk';
 
-const { description, noindex = false, title } = Astro.props;
+const { description, image, noindex = false, published, title } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Not every site that shows link previews reads WebP.
+const card = image
+	? await getImage({
+			fit: 'cover',
+			format: 'png',
+			height: 630,
+			layout: 'none',
+			src: image,
+			width: 1200,
+		})
+	: { src: '/og.png' };
 ---
 
 <!doctype html>
@@ -32,6 +50,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		) : (
 			<link href={canonical} rel="canonical" />
 		)}
+		<meta content={title ?? SITE_NAME} property="og:title" />
+		<meta content={description} property="og:description" />
+		<meta content={canonical} property="og:url" />
+		<meta content={SITE_NAME} property="og:site_name" />
+		<meta content={published ? 'article' : 'website'} property="og:type" />
+		<meta content={new URL(card.src, Astro.site)} property="og:image" />
+		<meta content="summary_large_image" name="twitter:card" />
+		{published && (
+			<meta
+				content={published.toISOString()}
+				property="article:published_time"
+			/>
+		)}
+		<link
+			href="/rss.xml"
+			rel="alternate"
+			title={SITE_NAME}
+			type="application/rss+xml"
+		/>
 		<link href="/favicon.ico" rel="icon" sizes="32x32" />
 		<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
 		<link href="/apple-touch-icon.png" rel="apple-touch-icon" />

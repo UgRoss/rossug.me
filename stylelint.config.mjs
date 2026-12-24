@@ -27,7 +27,7 @@ export default {
 		// Safari only knows this one with its prefix.
 		'property-no-vendor-prefix': [
 			true,
-			{ ignoreProperties: ['text-size-adjust'] },
+			{ ignoreProperties: ['-webkit-text-size-adjust'] },
 		],
 	},
 };

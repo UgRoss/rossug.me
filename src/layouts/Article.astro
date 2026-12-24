@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from 'astro';
+
 import MonthDate from '@/components/MonthDate.astro';
 import PostList from '@/components/PostList.astro';
 import Prose from '@/components/Prose.astro';
@@ -17,6 +19,7 @@ interface Neighbour {
 interface Props {
 	date: Date;
 	description: string;
+	image?: ImageMetadata;
 	newer?: Neighbour;
 	older?: Neighbour;
 	section: { href: string; label: string };
@@ -24,7 +27,8 @@ interface Props {
 	title: string;
 }
 
-const { date, description, newer, older, section, tags, title } = Astro.props;
+const { date, description, image, newer, older, section, tags, title } =
+	Astro.props;
 
 const more = [
 	...(newer ? [{ ...newer, aside: 'Newer' }] : []),
@@ -32,7 +36,12 @@ const more = [
 ];
 ---
 
-<Base description={description} title={plainTitle(title)}>
+<Base
+	description={description}
+	image={image}
+	published={date}
+	title={plainTitle(title)}
+>
 	<article>
 		<a class="back" href={section.href}>
 			← {section.label}

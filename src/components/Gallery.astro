@@ -1,0 +1,167 @@
+---
+import type { ImageMetadata } from 'astro';
+
+import { Image } from 'astro:assets';
+
+interface Props {
+	label: string;
+	photos: {
+		alt: string;
+		by: string;
+		caption: string;
+		src: ImageMetadata;
+		url: string;
+	}[];
+}
+
+const { label, photos } = Astro.props;
+const [first] = photos;
+const position = (index: number) =>
+	`${(index + 1).toString()} / ${photos.length.toString()}`;
+---
+
+<section aria-label={label} aria-roledescription="carousel" class="gallery">
+	<div aria-label={label} class="track" role="group" tabindex="0">
+		{photos.map(({ alt, by, caption, src, url }, index) => (
+			<figure
+				aria-label={position(index)}
+				aria-roledescription="slide"
+				data-by={by}
+				data-caption={caption}
+				data-url={url}
+				role="group"
+			>
+				<Image
+					alt={alt}
+					loading={index === 0 ? 'eager' : 'lazy'}
+					sizes="(width >= 780px) 700px, calc(100vw - 40px)"
+					src={src}
+					widths={[400, 700, 1050, 1400]}
+				/>
+			</figure>
+		))}
+	</div>
+	{first && (
+		<div class="bar">
+			<p aria-live="polite">
+				<span class="caption">{first.caption}</span>{' '}
+				<span class="credit">
+					Photo:{' '}
+					<a class="link" href={first.url}>
+						{first.by}
+					</a>
+				</span>
+			</p>
+			<span class="date position">{position(0)}</span>
+			<button aria-disabled="true" aria-label="Previous photo" type="button">
+				←
+			</button>
+			<button
+				aria-disabled={photos.length < 2 ? 'true' : 'false'}
+				aria-label="Next photo"
+				type="button"
+			>
+				→
+			</button>
+		</div>
+	)}
+</section>
+
+<script>
+	import { initGallery } from '@/scripts/gallery';
+
+	for (const gallery of document.querySelectorAll<HTMLElement>('.gallery')) {
+		initGallery(gallery);
+	}
+</script>
+
+<style>
+	.track {
+		display: flex;
+		overflow-x: auto;
+		border: 1px solid var(--border);
+		border-radius: var(--radius-md);
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+
+	figure {
+		flex: 0 0 100%;
+		margin: 0;
+		scroll-snap-align: start;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 14 / 9;
+		object-fit: cover;
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+		color: var(--fgMuted);
+		font: var(--text-xs) / 1.5 var(--font-mono);
+	}
+
+	p {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+		color: var(--fg);
+	}
+
+	.credit {
+		margin-left: var(--space-2);
+		color: var(--fgMuted);
+	}
+
+	button {
+		flex: none;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-full);
+		background: var(--bg2);
+		color: var(--fg);
+		font-size: var(--text-base);
+		cursor: pointer;
+	}
+
+	button[aria-disabled='true'] {
+		cursor: default;
+		opacity: 0.35;
+	}
+
+	@media (scripting: none) {
+		.bar {
+			display: none;
+		}
+	}
+
+	@media (hover: hover) {
+		button:not([aria-disabled='true']):hover {
+			background: var(--bg3);
+		}
+	}
+
+	@media (pointer: coarse) {
+		button {
+			width: 44px;
+			height: 44px;
+		}
+	}
+
+	@media (width <= 520px) {
+		.credit {
+			display: block;
+			margin: 0;
+		}
+	}
+</style>

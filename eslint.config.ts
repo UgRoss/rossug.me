@@ -28,7 +28,14 @@ export default defineConfig(
 			parserOptions: { project: true, projectService: false },
 		},
 		// Markup inside an expression has no type, so returning it looks unsafe.
-		rules: { '@typescript-eslint/no-unsafe-return': 'off' },
+		rules: {
+			'@typescript-eslint/no-unsafe-return': 'off',
+			// Scrollable groups need to be reachable by keyboard.
+			'astro/jsx-a11y/no-noninteractive-tabindex': [
+				'error',
+				{ roles: ['group'], tags: [] },
+			],
+		},
 	},
 	perfectionist.configs['recommended-alphabetical'],
 	{

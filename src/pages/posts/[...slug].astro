@@ -33,6 +33,7 @@ const link = (to: typeof newer) =>
 <Article
 	date={data.date}
 	description={data.description}
+	image={data.image}
 	newer={link(newer)}
 	older={link(older)}
 	section={{ href: '/posts/', label: 'Posts' }}

@@ -6,6 +6,7 @@ const isColophon = Astro.url.pathname === '/colophon/';
 <footer>
 	<span>© {year} Ross Ugryniuk</span>
 	<nav aria-label="Footer">
+		<a href="/rss.xml">RSS</a>
 		<a href="https://github.com/UgRoss">GitHub</a>
 		<a aria-current={isColophon ? 'page' : undefined} href="/colophon/">
 			Colophon

@@ -1,5 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignore": ["content/**"],
+  "ignore": ["content/**", "tests/content/**"],
   "ignoreDependencies": ["@fontsource/*"]
 }

@@ -26,7 +26,7 @@ Exact versions are in `package.json`.
 | CSS           | Stylelint                                                    |
 | Types         | `astro check`                                                |
 | Unit tests    | Vitest, for pure logic and token contrast                    |
-| Browser tests | Playwright and axe, against the built site                   |
+| Browser tests | Playwright and axe in Chromium and WebKit, on sample content |
 | Dead code     | Knip                                                         |
 | Links         | linkinator, internal links only                              |
 
@@ -39,8 +39,10 @@ Exact versions are in `package.json`.
 Cloudflare dry run on every push to any branch. Actions are pinned to
 commit SHAs and the workflow only has read access.
 
-Cloudflare's Git integration is connected to this repository. It builds `main`
-and pull requests for the `rossug-me` Worker, using `wrangler.jsonc`. The site is
+Cloudflare's Git integration is connected to this repository. It builds
+every branch for the `rossug-me` Worker, using `wrangler.jsonc`: `main` goes
+live, the rest become previews that also show drafts. `public/_headers` sets the
+caching and security headers. The site is
 not on the `rossug.me` domain yet.
 
 That build does not wait for GitHub Actions, so a rule on `main` has to require

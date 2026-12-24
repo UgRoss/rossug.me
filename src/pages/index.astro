@@ -1,8 +1,123 @@
 ---
-import PageHeader from '@/components/PageHeader.astro';
+import Intro from '@/components/Intro.astro';
+import PhotoCards from '@/components/PhotoCards.astro';
+import PostList from '@/components/PostList.astro';
 import Base from '@/layouts/Base.astro';
+import { getPosts } from '@/utils/collections';
+
+import india from '../../content/images/india.jpg';
+import malaga from '../../content/images/malaga.jpg';
+import turkey from '../../content/images/turkey.jpg';
+
+const photos = [
+	{
+		alt: 'Pink sandstone facade of the Hawa Mahal',
+		country: 'India',
+		place: 'Jaipur',
+		src: india,
+	},
+	{
+		alt: 'Málaga port and city at sunset, seen from above',
+		country: 'Spain',
+		place: 'Málaga',
+		src: malaga,
+	},
+	{
+		alt: 'Hot air balloons over rock formations at dawn',
+		country: 'Turkey',
+		place: 'Cappadocia',
+		src: turkey,
+	},
+];
+
+const posts = (await getPosts()).slice(0, 3);
 ---
 
-<Base description="Personal site of Ross Ugryniuk.">
-	<PageHeader lede="The new site is being built." title="Ross Ugryniuk" />
+<Base description="Ross Ugryniuk, frontend engineer in Spain. Posts, short notes, and the tools I use.">
+	<header>
+		<PhotoCards photos={photos} />
+		<h1>
+			hello, hola, <span lang="uk">привіт</span>{' '}
+			<span aria-hidden="true">👋</span>
+		</h1>
+		<Intro>
+			<p>
+				I’m Rostyslav (or just <span class="selection">Ross</span>
+				<span aria-hidden="true" class="caret"></span>). Frontend engineer who
+				loves building interfaces that feel fast, clean, and just right. React
+				and TypeScript are my daily tools.
+			</p>
+			<p>
+				Ukrainian living in sunny Spain with my little family. Remote work,
+				questionable keyboard spending habits, and a tendency to over-engineer
+				my personal workspace.
+			</p>
+			<p>
+				Outside of work I’m into: custom mechanical keyboards, snowboarding,
+				investing, cooking, and traveling with family whenever we can.
+			</p>
+			<p>
+				I write longer pieces in{' '}
+				<a class="link" href="/posts/">
+					posts
+				</a>
+				, capture quick learnings in{' '}
+				<a class="link" href="/notes/">
+					today I learned
+				</a>
+				, and keep a running list of my gear and tools on the{' '}
+				<a class="link" href="/uses/">
+					uses
+				</a>{' '}
+				page.
+			</p>
+		</Intro>
+	</header>
+	<section>
+		<h2>Posts</h2>
+		<PostList
+			rows={posts.map(({ data, id }) => ({
+				aside: data.date,
+				href: `/posts/${id}/`,
+				title: data.title,
+			}))}
+		/>
+	</section>
 </Base>
+
+<style>
+	header {
+		padding-block: var(--space-11);
+	}
+
+	h1 {
+		margin: var(--space-11) 0 var(--space-4);
+		color: var(--fgMuted);
+		font-size: var(--text-base);
+		font-weight: 600;
+	}
+
+	/* A collaborator's selection and caret, as in a shared buffer. */
+	.selection {
+		background: color-mix(in oklch, var(--mark), transparent 60%);
+	}
+
+	.caret {
+		display: inline-block;
+		width: 2px;
+		height: 1em;
+		background: var(--caret);
+		vertical-align: -0.12em;
+	}
+
+	section {
+		padding-block: var(--space-6) var(--space-14);
+	}
+
+	h2 {
+		margin: 0 0 var(--space-3);
+		color: var(--fgMuted);
+		font-size: var(--text-md);
+		font-weight: 400;
+	}
+</style>

@@ -1,0 +1,51 @@
+import KeyValue from '@/components/KeyValue.astro';
+
+## How I use Obsidian
+
+Obsidian is where I keep what I know. What I have to do lives in Things 3. Keeping the two apart means a note never turns into a forgotten task, and my task list never fills up with reading material.
+
+Everything new lands in an inbox first, and I sort it later. Each day gets one note, and the working day ends with a short shutdown ritual: close open loops, write down where I stopped, and leave tomorrow’s first step visible.
+
+I keep the structure boring on purpose. A few folders, a little frontmatter, Dataview where a list should build itself. The files are plain Markdown, so the notes can outlive the app.
+
+The test for any new plugin or template is simple: will I still maintain it on a bad week? If not, it doesn’t go in.
+
+## Dotfiles with yadm
+
+[yadm](https://yadm.io) is git for your home directory. The files stay where programs expect them, with no symlinks, and a new machine is one clone away. Keys and tokens stay out of the repo.
+
+```sh title="terminal"
+yadm add ~/.zshrc ~/.config/starship.toml
+yadm commit -m "tune prompt"
+yadm push
+
+# new machine
+yadm clone <repo-url>
+```
+
+## zsh plugins
+
+Three is enough. Every extra one costs startup time and is one more thing to debug.
+
+<KeyValue
+  stacked
+  rows={[
+    {
+      label: 'zsh-autosuggestions',
+      labelUrl: 'https://github.com/zsh-users/zsh-autosuggestions',
+      value:
+        'Suggests the rest of a command from history as you type. Right arrow accepts it.',
+    },
+    {
+      label: 'fzf-tab',
+      labelUrl: 'https://github.com/Aloxaf/fzf-tab',
+      value: 'Turns the Tab completion menu into a fuzzy finder.',
+    },
+    {
+      label: 'zsh-syntax-highlighting',
+      labelUrl: 'https://github.com/zsh-users/zsh-syntax-highlighting',
+      value:
+        'Colors the line before you run it, so typos show early. Load it last.',
+    },
+  ]}
+/>
