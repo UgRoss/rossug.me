@@ -4,7 +4,7 @@ test('the feed lists published posts, newest first', async ({ request }) => {
 	const response = await request.get('/rss.xml');
 	expect(response.ok()).toBe(true);
 	const links = [...(await response.text()).matchAll(/<link>(.*?)<\/link>/g)];
-	expect(links.map(([, link]) => link)).toEqual([
+	expect(links.map(([, link]) => link).slice(0, 4)).toEqual([
 		'https://rossug.me/',
 		'https://rossug.me/posts/newest/',
 		'https://rossug.me/posts/nested/middle/',

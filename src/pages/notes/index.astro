@@ -1,6 +1,7 @@
 ---
 import NoteList from '@/components/NoteList.astro';
 import PageHeader from '@/components/PageHeader.astro';
+import Pager from '@/components/Pager.astro';
 import Search from '@/components/Search.astro';
 import Base from '@/layouts/Base.astro';
 import { getNotes } from '@/utils/collections';
@@ -28,6 +29,7 @@ const tags = [...new Set(notes.map(({ data }) => data.tag))];
 					title: data.title,
 				}))}
 			/>
+			<Pager label="Pages of notes" perPage={15} />
 		</Search>
 	</section>
 </Base>

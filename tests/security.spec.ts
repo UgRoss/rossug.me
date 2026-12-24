@@ -4,7 +4,7 @@ const paths = [
 	'/',
 	'/posts/',
 	'/posts/newest/',
-	'/notes/?tag=css',
+	'/notes/?page=2',
 	'/uses/',
 	'/colophon/',
 ];

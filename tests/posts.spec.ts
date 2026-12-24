@@ -28,6 +28,19 @@ test('the back arrow lines up with its text', async ({ page }) => {
 	expect(offset).toBeLessThanOrEqual(1);
 });
 
+test('posts are split into pages of 8', async ({ page }) => {
+	const rows = page.locator('.list [data-row]:visible');
+	const pager = page.getByRole('navigation', { name: 'Pages of posts' });
+	await page.goto('/posts/');
+	await expect(rows).toHaveCount(8);
+	await pager.getByRole('link', { name: 'Next' }).click();
+	await expect(page).toHaveURL('/posts/?page=2');
+	await expect(rows).toHaveCount(2);
+	await expect(page.getByRole('status')).toHaveText('Page 2 of 2');
+	await pager.getByRole('link', { name: 'Prev' }).click();
+	await expect(page).toHaveURL('/posts/');
+});
+
 test('a post shows all its tags', async ({ page }) => {
 	await page.goto(post);
 	await expect(page.locator('.meta .tag')).toHaveText([
@@ -89,7 +102,7 @@ test('one highlight follows keyboard focus and leaves with it', async ({
 	page,
 }) => {
 	await page.goto('/posts/');
-	const list = page.locator('.slide');
+	const list = page.locator('.list .slide');
 	const rows = list.locator('[data-row]');
 	await page.getByRole('button', { name: /theme/ }).focus();
 	await page.keyboard.press('Tab');
@@ -110,7 +123,8 @@ test('one highlight follows keyboard focus and leaves with it', async ({
 
 test('drafts are not published', async ({ page }) => {
 	await page.goto('/posts/');
-	await expect(page.locator('[data-row]')).toHaveCount(3);
+	await expect(page.locator('.list [data-row]')).toHaveCount(10);
+	await expect(page.getByText('unfinished')).toHaveCount(0);
 	const response = await page.goto('/posts/unfinished/');
 	expect(response?.status()).toBe(404);
 });

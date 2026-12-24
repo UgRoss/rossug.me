@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import SlideList from './SlideList.astro';
+
+interface Props {
+	/** Names the navigation, such as "Pages of posts". */
+	label: string;
+	perPage: number;
+}
+
+const { label, perPage } = Astro.props;
+---
+
+{/* Hidden until showPage() finds more than one page and sets the links. */}
+<nav aria-label={label} class="pager" data-per-page={perPage} hidden>
+	<SlideList>
+		<a data-row href="?page=1" rel="prev">
+			<Icon symbol="left" />
+			Prev
+		</a>
+		<a data-row href="?page=2" rel="next">
+			Next
+			<Icon symbol="right" />
+		</a>
+	</SlideList>
+</nav>
+
+<style>
+	nav {
+		margin-top: var(--space-4);
+		color: var(--fgMuted);
+		font-size: var(--text-md);
+	}
+
+	nav :global(.slide) {
+		display: flex;
+	}
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		box-sizing: border-box;
+		min-height: 44px;
+	}
+
+	a[data-row][rel='next'] {
+		margin-left: auto;
+	}
+
+	@media (hover: hover) {
+		a:hover {
+			color: var(--fg);
+		}
+	}
+</style>

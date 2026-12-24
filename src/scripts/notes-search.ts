@@ -1,11 +1,14 @@
 import { matches, readFilter, writeFilter } from './notes-filter';
+import { showPage } from './pager';
+import { readPage, writePage } from './pagination';
 
 export const initNotesSearch = (root: HTMLElement) => {
 	const input = root.querySelector<HTMLInputElement>('input');
 	const token = root.querySelector<HTMLElement>('.token');
 	const status = root.querySelector('[role="status"]');
+	const pager = root.querySelector<HTMLElement>('.pager');
 	const empty = root.querySelector<HTMLElement>('.empty');
-	if (!input || !token || !status || !empty) return;
+	if (!input || !token || !status || !pager || !empty) return;
 
 	const buttons = [...root.querySelectorAll<HTMLElement>('.filter')];
 	const rows = [...root.querySelectorAll<HTMLElement>('[data-tag]')];
@@ -14,32 +17,35 @@ export const initNotesSearch = (root: HTMLElement) => {
 
 	const filter = readFilter(location.search, tags);
 
-	const render = () => {
-		let shown = 0;
+	const render = (wanted: number) => {
+		const found: HTMLElement[] = [];
 		for (const row of rows) {
 			const note = {
 				tag: row.dataset.tag ?? '',
 				title: row.querySelector('.title')?.textContent ?? '',
 			};
-			row.hidden = !matches(note, filter);
-			if (!row.hidden) shown += 1;
+			if (matches(note, filter)) found.push(row);
+			else row.hidden = true;
 		}
 		for (const button of buttons) {
 			button.setAttribute('aria-pressed', String(tagOf(button) === filter.tag));
 		}
 		token.hidden = filter.tag === null;
 		token.textContent = `tag:${filter.tag ?? ''} ×`;
-		empty.hidden = shown > 0;
-		status.textContent = `${shown.toString()} ${shown === 1 ? 'note' : 'notes'} shown`;
+		empty.hidden = found.length > 0;
+
+		const { page, pages } = showPage(pager, found, wanted);
+		status.textContent =
+			`${found.length.toString()} ${found.length === 1 ? 'note' : 'notes'}` +
+			(pages > 1 ? `, page ${page.toString()} of ${pages.toString()}` : '');
 	};
 
 	const update = () => {
-		render();
-		history.replaceState(
-			history.state,
-			'',
-			location.pathname + writeFilter(location.search, filter),
-		);
+		// A new search starts on the first page. The URL goes first, because the
+		// pager's links are built from it.
+		const search = writePage(writeFilter(location.search, filter), 1);
+		history.replaceState(history.state, '', location.pathname + search);
+		render(1);
 	};
 
 	input.addEventListener('input', () => {
@@ -65,5 +71,5 @@ export const initNotesSearch = (root: HTMLElement) => {
 	}
 
 	input.value = filter.query;
-	if (filter.query || filter.tag !== null) render();
+	render(readPage(location.search));
 };
