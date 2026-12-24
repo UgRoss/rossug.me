@@ -36,7 +36,7 @@ Exact versions are in `package.json`.
 ## CI and deployment
 
 `.github/workflows/ci.yml` runs `pnpm validate`, the browser tests and a
-Cloudflare dry run on every pull request and on `main`. Actions are pinned to
+Cloudflare dry run on every push to any branch. Actions are pinned to
 commit SHAs and the workflow only has read access.
 
 Cloudflare's Git integration is connected to this repository. It builds `main`

@@ -1,0 +1,107 @@
+---
+const links = [
+	{ href: '/', label: 'Home' },
+	{ href: '/posts/', label: 'Posts' },
+	{ href: '/notes/', label: 'Notes' },
+	{ href: '/uses/', label: 'Uses' },
+];
+
+const { pathname } = Astro.url;
+
+// "page" is the exact page, "true" a page inside that section.
+const current = (href: string) => {
+	if (pathname === href) return 'page';
+	return href !== '/' && pathname.startsWith(href) ? 'true' : undefined;
+};
+---
+
+<nav aria-label="Main">
+	{links.map(({ href, label }) => (
+		<a aria-current={current(href)} href={href}>
+			{label}
+		</a>
+	))}
+	<button aria-label="Toggle color theme" id="theme-toggle" type="button">
+		◐
+	</button>
+</nav>
+
+<script>
+	import { initThemeToggle } from '@/scripts/theme-toggle';
+
+	const button = document.getElementById('theme-toggle');
+	if (button) initThemeToggle(button);
+</script>
+
+<style>
+	nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(14px, 4.4vw, 26px);
+		padding-block: var(--space-7);
+		font-size: var(--text-md);
+		font-weight: 500;
+	}
+
+	a {
+		position: relative;
+		padding: var(--space-1) 0;
+		border-bottom: 1.5px solid transparent;
+		color: var(--fgMuted);
+	}
+
+	a[aria-current] {
+		border-color: var(--fg);
+		color: var(--fg);
+	}
+
+	button {
+		flex: none;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-full);
+		background: var(--bg2);
+		font-size: var(--text-base);
+		cursor: pointer;
+	}
+
+	@media (scripting: none) {
+		button {
+			display: none;
+		}
+	}
+
+	@media (hover: hover) {
+		a:hover {
+			color: var(--fg);
+		}
+
+		button:hover {
+			background: var(--bg3);
+		}
+	}
+
+	/* 44px touch targets without changing the look. */
+	@media (pointer: coarse) {
+		a::after {
+			position: absolute;
+			inset: 50% -6px auto;
+			height: 44px;
+			transform: translateY(-50%);
+			content: '';
+		}
+
+		button {
+			width: 44px;
+			height: 44px;
+		}
+	}
+
+	@media (width <= 520px) {
+		button {
+			margin-left: auto;
+		}
+	}
+</style>

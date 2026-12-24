@@ -1,0 +1,50 @@
+---
+const year = new Date().getFullYear();
+const isColophon = Astro.url.pathname === '/colophon/';
+---
+
+<footer>
+	<span>© {year} Ross Ugryniuk</span>
+	<nav aria-label="Footer">
+		<a href="https://github.com/UgRoss">GitHub</a>
+		<a aria-current={isColophon ? 'page' : undefined} href="/colophon/">
+			Colophon
+		</a>
+	</nav>
+</footer>
+
+<style>
+	footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding-block: var(--space-7) var(--space-11);
+		color: var(--fgMuted);
+		font-size: var(--text-md);
+	}
+
+	nav {
+		display: flex;
+		gap: clamp(14px, 4.4vw, 20px);
+	}
+
+	a[aria-current] {
+		color: var(--fg);
+	}
+
+	@media (hover: hover) {
+		a:hover {
+			color: var(--fg);
+		}
+	}
+
+	@media (pointer: coarse) {
+		a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+	}
+</style>

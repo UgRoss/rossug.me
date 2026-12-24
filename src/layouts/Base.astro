@@ -1,12 +1,21 @@
 ---
 import '@/styles/global.css';
+import { Font } from 'astro:assets';
+
+import Footer from '@/components/Footer.astro';
+import Nav from '@/components/Nav.astro';
+import { THEME_STORAGE_KEY } from '@/scripts/theme';
 
 interface Props {
 	description: string;
-	title: string;
+	/** Page name; the site name is added to it. Leave out on the home page. */
+	title?: string;
 }
 
+const SITE_NAME = 'Ross Ugryniuk';
+
 const { description, title } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -14,23 +23,71 @@ const { description, title } = Astro.props;
 	<head>
 		<meta charset="utf-8" />
 		<meta content="width=device-width, initial-scale=1" name="viewport" />
-		<title>{title}</title>
+		<title>{title ? `${title} | ${SITE_NAME}` : SITE_NAME}</title>
 		<meta content={description} name="description" />
+		<link href={canonical} rel="canonical" />
 		<link href="/favicon.ico" rel="icon" sizes="32x32" />
 		<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
 		<link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+		<Font
+			cssVariable="--font-sans"
+			preload={[{ style: 'normal', subset: 'latin', weight: 400 }]}
+		/>
+		<Font
+			cssVariable="--font-mono"
+			preload={[{ style: 'normal', subset: 'latin', weight: 600 }]}
+		/>
+		{/* Applies a stored theme before first paint, so it has to be inline. */}
+		<script define:vars={{ THEME_STORAGE_KEY }} is:inline>
+			try {
+				const theme = localStorage.getItem(THEME_STORAGE_KEY);
+				if (theme === 'light' || theme === 'dark') {
+					document.documentElement.dataset.theme = theme;
+				}
+			} catch {
+				// Storage can be blocked; the system theme applies.
+			}
+		</script>
 	</head>
 	<body>
-		<main id="main">
-			<slot />
-		</main>
+		<a class="skip" href="#main">
+			Skip to content
+		</a>
+		<div class="frame">
+			<Nav />
+			<main id="main" tabindex="-1">
+				<slot />
+			</main>
+			<Footer />
+		</div>
 	</body>
 </html>
 
 <style>
-	main {
+	.frame {
+		box-sizing: border-box;
 		max-width: var(--page-width);
+		min-height: 100vh;
 		margin: 0 auto;
-		padding: var(--space-11) var(--gutter);
+		padding-inline: var(--gutter);
+	}
+
+	main:focus {
+		outline: none;
+	}
+
+	.skip {
+		position: absolute;
+		z-index: 2;
+		top: -100px;
+		left: var(--gutter);
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--radius-md);
+		background: var(--fg);
+		color: var(--bg);
+	}
+
+	.skip:focus {
+		top: var(--space-2);
 	}
 </style>

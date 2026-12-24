@@ -8,6 +8,16 @@ export default {
 				'color-no-hex': null,
 			},
 		},
+		{
+			files: ['**/*.astro'],
+			rules: {
+				// Astro's own way to reach slotted markup.
+				'selector-pseudo-class-no-unknown': [
+					true,
+					{ ignorePseudoClasses: ['global'] },
+				],
+			},
+		},
 	],
 	rules: {
 		// Colours come from tokens.css.

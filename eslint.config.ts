@@ -27,6 +27,8 @@ export default defineConfig(
 		languageOptions: {
 			parserOptions: { project: true, projectService: false },
 		},
+		// Markup inside an expression has no type, so returning it looks unsafe.
+		rules: { '@typescript-eslint/no-unsafe-return': 'off' },
 	},
 	perfectionist.configs['recommended-alphabetical'],
 	{
