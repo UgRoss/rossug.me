@@ -19,6 +19,14 @@ export default defineConfig({
 			weights: [400, 500, 600],
 		},
 		{
+			cssVariable: '--font-sans',
+			name: 'IBM Plex Sans',
+			provider,
+			styles: ['italic'],
+			subsets: ['latin'],
+			weights: [400],
+		},
+		{
 			cssVariable: '--font-mono',
 			fallbacks: ['ui-monospace', 'monospace'],
 			name: 'IBM Plex Mono',

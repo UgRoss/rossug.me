@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { neighbours, publish } from '../publishing';
+import { draftsVisible, neighbours, publish } from '../publishing';
 
 const entry = (id: string, date: string, draft = false) => ({
 	data: { date: new Date(date), draft },
@@ -28,6 +28,15 @@ describe('publish', () => {
 		const sameDay = [entry('b', '2026-01-01'), entry('a', '2026-01-01')];
 		expect(publish(sameDay, false).map(({ id }) => id)).toEqual(['a', 'b']);
 	});
+});
+
+it.each([
+	[true, undefined, true],
+	[false, undefined, false],
+	[false, 'main', false],
+	[false, 'some-branch', true],
+])('draftsVisible(%s, %s) is %s', (dev, branch, expected) => {
+	expect(draftsVisible(dev, branch)).toBe(expected);
 });
 
 describe('neighbours', () => {

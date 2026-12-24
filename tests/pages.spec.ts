@@ -1,7 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/posts/', '/notes/', '/uses/', '/colophon/', '/missing/'];
+const pages = [
+	'/',
+	'/posts/',
+	'/notes/',
+	'/uses/',
+	'/colophon/',
+	'/posts/newest/',
+	'/notes/switch/',
+	'/missing/',
+];
 
 for (const path of pages) {
 	for (const colorScheme of ['light', 'dark'] as const) {
@@ -56,6 +65,17 @@ test('the navigation marks the current page', async ({ page }) => {
 	await expect(nav.locator('[aria-current]')).toHaveText('Uses');
 });
 
+test('high contrast mode still marks the current page', async ({ page }) => {
+	await page.emulateMedia({ forcedColors: 'active' });
+	await page.goto('/uses/');
+	const nav = page.getByRole('navigation', { name: 'Main' });
+	const border = (name: string) =>
+		nav
+			.getByRole('link', { name })
+			.evaluate((link) => getComputedStyle(link).borderBottomColor);
+	expect(await border('Uses')).not.toBe(await border('Home'));
+});
+
 test('no page scrolls sideways at 320px', async ({ page }) => {
 	await page.setViewportSize({ height: 640, width: 320 });
 	for (const path of pages) {
@@ -90,4 +110,9 @@ test('unknown addresses get the 404 page', async ({ page }) => {
 	await expect(
 		page.getByRole('heading', { name: 'Page not found' }),
 	).toBeVisible();
+	await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+		'content',
+		'noindex',
+	);
+	await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
 });

@@ -1,4 +1,5 @@
 dist/
+.e2e/
 .astro/
 .wrangler/
 playwright-report/

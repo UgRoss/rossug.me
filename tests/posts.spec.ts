@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-const post = '/posts/sliding-hover-highlight/';
+const post = '/posts/newest/';
 
 test('a post opens from the list and links back', async ({ page }) => {
 	await page.goto('/posts/');
 	await page
 		.getByRole('main')
-		.getByRole('link', { name: /hover highlight/ })
+		.getByRole('link', { name: /newest/ })
 		.click();
 	await expect(page).toHaveURL(post);
 	const nav = page.getByRole('navigation', { name: 'Main' });
@@ -27,32 +27,37 @@ test('a post shows all its tags', async ({ page }) => {
 test('newer and older links lead to the neighbouring posts', async ({
 	page,
 }) => {
-	await page.goto('/posts/');
-	const links = page.getByRole('main').locator('[data-row]');
-	const hrefs = await links.evaluateAll((rows) =>
-		rows.map((row) => row.getAttribute('href')),
-	);
-	const [first, second, third] = hrefs;
-	await page.goto(second ?? '');
+	await page.goto('/posts/nested/middle/');
 	const more = page.getByRole('navigation', { name: 'More posts' });
 	await expect(more.getByRole('link', { name: /Newer$/ })).toHaveAttribute(
 		'href',
-		first ?? '',
+		'/posts/newest/',
 	);
 	await expect(more.getByRole('link', { name: /Older$/ })).toHaveAttribute(
 		'href',
-		third ?? '',
+		'/posts/oldest/',
 	);
 });
 
 test.describe('code blocks', () => {
-	test('copy the source without line numbers', async ({ context, page }) => {
-		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+	test('copy the source without line numbers', async ({ page }) => {
+		// Browsers differ in who may read the clipboard, so catch the write.
+		await page.addInitScript(() => {
+			Object.defineProperty(navigator, 'clipboard', {
+				value: {
+					writeText: (text: string) => {
+						document.documentElement.dataset.copied = text;
+						return Promise.resolve();
+					},
+				},
+			});
+		});
 		await page.goto(post);
-		const block = page.locator('.code-block').nth(1);
-		await block.getByRole('button', { name: 'copy' }).click();
-		await expect(block.getByRole('button')).toHaveText('copied');
-		const text = await page.evaluate(() => navigator.clipboard.readText());
+		await page.getByRole('button', { name: 'copy sample.ts code' }).click();
+		await expect(
+			page.getByRole('button', { name: 'copied sample.ts code' }),
+		).toBeVisible();
+		const text = await page.locator('html').getAttribute('data-copied');
 		expect(text).toMatch(/^const show = \(row: HTMLElement\) => \{\n {2}\S/);
 		expect(text).toMatch(/\n\};$/);
 	});
@@ -88,4 +93,11 @@ test('one highlight follows keyboard focus and leaves with it', async ({
 		.toBe(top);
 	await page.getByRole('link', { name: 'Colophon' }).focus();
 	await expect(list).not.toHaveClass(/is-on/);
+});
+
+test('drafts are not published', async ({ page }) => {
+	await page.goto('/posts/');
+	await expect(page.locator('[data-row]')).toHaveCount(3);
+	const response = await page.goto('/posts/unfinished/');
+	expect(response?.status()).toBe(404);
 });

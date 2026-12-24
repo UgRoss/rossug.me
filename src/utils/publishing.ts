@@ -3,6 +3,10 @@ interface Publishable {
 	id: string;
 }
 
+/** Drafts show in `astro dev` and in Cloudflare's previews of other branches. */
+export const draftsVisible = (dev: boolean, branch: string | undefined) =>
+	dev || (branch !== undefined && branch !== 'main');
+
 /** Newest first, without drafts unless they are asked for. */
 export const publish = <T extends Publishable>(
 	entries: readonly T[],

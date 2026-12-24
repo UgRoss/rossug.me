@@ -7,7 +7,7 @@ import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-	{ ignores: ['dist', '.astro', '.wrangler'] },
+	{ ignores: ['dist', '.e2e', '.astro', '.wrangler'] },
 	js.configs.recommended,
 	{
 		extends: [

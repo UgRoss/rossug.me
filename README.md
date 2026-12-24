@@ -19,13 +19,14 @@ pnpm dev        # http://localhost:4321
 | `pnpm build`        | Build the site into `dist/`              |
 | `pnpm preview`      | Serve the built site                     |
 | `pnpm validate`     | Run every check except the browser tests |
-| `pnpm test:e2e`     | Run the browser tests against `dist/`    |
+| `pnpm test:e2e`     | Build the sample content and test it     |
 | `pnpm test`         | Unit tests (`pnpm test:watch` to watch)  |
 | `pnpm lint:fix`     | Fix what ESLint and Stylelint can        |
 | `pnpm format`       | Format with Prettier                     |
 | `pnpm deploy:check` | Dry-run the Cloudflare deployment        |
 
-The browser tests need Chromium once: `pnpm exec playwright install chromium`.
+The browser tests need two browsers once:
+`pnpm exec playwright install chromium webkit`.
 
 ## More
 

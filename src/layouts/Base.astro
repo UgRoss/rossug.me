@@ -8,13 +8,15 @@ import { THEME_STORAGE_KEY } from '@/scripts/theme';
 
 interface Props {
 	description: string;
+	/** For pages that search engines should not list. */
+	noindex?: boolean;
 	/** Page name; the site name is added to it. Leave out on the home page. */
 	title?: string;
 }
 
 const SITE_NAME = 'Ross Ugryniuk';
 
-const { description, title } = Astro.props;
+const { description, noindex = false, title } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -25,7 +27,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<meta content="width=device-width, initial-scale=1" name="viewport" />
 		<title>{title ? `${title} | ${SITE_NAME}` : SITE_NAME}</title>
 		<meta content={description} name="description" />
-		<link href={canonical} rel="canonical" />
+		{noindex ? (
+			<meta content="noindex" name="robots" />
+		) : (
+			<link href={canonical} rel="canonical" />
+		)}
 		<link href="/favicon.ico" rel="icon" sizes="32x32" />
 		<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
 		<link href="/apple-touch-icon.png" rel="apple-touch-icon" />

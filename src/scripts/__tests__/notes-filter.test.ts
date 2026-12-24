@@ -9,6 +9,7 @@ describe('matches', () => {
 		[{ query: '', tag: null }, true],
 		[{ query: '  HAS ', tag: null }, true],
 		[{ query: 'has', tag: 'css' }, true],
+		[{ query: 'css', tag: null }, true],
 		[{ query: '', tag: 'git' }, false],
 		[{ query: 'grid', tag: 'css' }, false],
 	])('%o is %s', (filter, expected) => {

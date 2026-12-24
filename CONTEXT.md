@@ -38,5 +38,5 @@ The page crediting the typefaces, photos and influences behind the site.
 
 **Draft**:
 A Post or Note with `draft: true` in its frontmatter. Drafts render in
-`astro dev` and are left out of production builds, so they never reach pages,
-listings, the feed or the sitemap.
+`astro dev` and in Cloudflare's branch previews. They are left out of
+production builds, so they never reach pages, listings, the feed or the sitemap.

@@ -1,14 +1,15 @@
 export const initCopyCode = (block: HTMLElement) => {
 	const button = block.querySelector('button');
+	const label = block.querySelector('button .label');
 	const code = block.querySelector('code');
-	if (!button || !code) return;
+	if (!button || !label || !code) return;
 
 	button.addEventListener('click', () => {
 		navigator.clipboard.writeText(code.textContent).then(
 			() => {
-				button.textContent = 'copied';
+				label.textContent = 'copied';
 				setTimeout(() => {
-					button.textContent = 'copy';
+					label.textContent = 'copy';
 				}, 2000);
 			},
 			() => {

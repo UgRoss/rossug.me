@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strictest",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", ".wrangler"],
+  "exclude": ["dist", ".e2e", ".wrangler"],
   "compilerOptions": {
     // Astro components pass `undefined` to optional props throughout.
     "exactOptionalPropertyTypes": false,

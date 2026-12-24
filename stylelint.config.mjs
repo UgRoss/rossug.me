@@ -24,5 +24,10 @@ export default {
 		'color-no-hex': true,
 		// Token names match the design system, which mixes camelCase and kebab-case.
 		'custom-property-pattern': '^[a-z][a-zA-Z0-9]*(-[a-z0-9]+)*$',
+		// Safari only knows this one with its prefix.
+		'property-no-vendor-prefix': [
+			true,
+			{ ignoreProperties: ['text-size-adjust'] },
+		],
 	},
 };

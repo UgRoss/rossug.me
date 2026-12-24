@@ -1,9 +1,12 @@
 import { getCollection } from 'astro:content';
 
-import { publish } from './publishing';
+import { draftsVisible, publish } from './publishing';
 
-// Drafts render in `astro dev` only.
-const showDrafts = import.meta.env.DEV;
+// Cloudflare sets WORKERS_CI_BRANCH in its builds.
+const showDrafts = draftsVisible(
+	import.meta.env.DEV,
+	process.env.WORKERS_CI_BRANCH,
+);
 
 export const getPosts = async () =>
 	publish(await getCollection('posts'), showDrafts);

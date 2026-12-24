@@ -3,6 +3,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 
 import { render } from 'astro:content';
 
+import ProseImage from '@/components/ProseImage.astro';
 import Article from '@/layouts/Article.astro';
 import { getPosts } from '@/utils/collections';
 import { neighbours } from '@/utils/publishing';
@@ -21,6 +22,10 @@ const { entry, newer, older } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 
+// ESLint cannot see the type of an imported .astro file.
+// eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+const components = { img: ProseImage };
+
 const link = (to: typeof newer) =>
 	to && { href: `/posts/${to.id}/`, title: to.data.title };
 ---
@@ -34,5 +39,5 @@ const link = (to: typeof newer) =>
 	tags={data.tags}
 	title={data.title}
 >
-	<Content />
+	<Content components={components} />
 </Article>

@@ -83,6 +83,13 @@ const current = (href: string) => {
 		}
 	}
 
+	/* High contrast mode paints transparent borders. */
+	@media (forced-colors: active) {
+		a:not([aria-current]) {
+			border-color: Canvas;
+		}
+	}
+
 	/* 44px touch targets without changing the look. */
 	@media (pointer: coarse) {
 		a::after {

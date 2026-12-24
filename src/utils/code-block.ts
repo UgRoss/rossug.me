@@ -30,7 +30,20 @@ export const codeBlock: ShikiTransformer = {
 								type: 'element',
 							},
 							{
-								children: [{ type: 'text', value: 'copy' }],
+								children: [
+									{
+										children: [{ type: 'text', value: 'copy' }],
+										properties: { 'aria-live': 'polite', class: 'label' },
+										tagName: 'span',
+										type: 'element',
+									},
+									{
+										children: [{ type: 'text', value: ` ${caption} code` }],
+										properties: { class: 'sr-only' },
+										tagName: 'span',
+										type: 'element',
+									},
+								],
 								properties: { type: 'button' },
 								tagName: 'button',
 								type: 'element',

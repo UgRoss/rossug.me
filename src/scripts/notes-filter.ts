@@ -8,7 +8,9 @@ export const matches = (
 	{ query, tag }: NotesFilter,
 ) =>
 	(tag === null || note.tag === tag) &&
-	note.title.toLowerCase().includes(query.trim().toLowerCase());
+	`${note.title} ${note.tag}`
+		.toLowerCase()
+		.includes(query.trim().toLowerCase());
 
 /** Reads `?tag=css&q=has`. A tag that no note has is ignored. */
 export const readFilter = (
