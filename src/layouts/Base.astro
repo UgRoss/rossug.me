@@ -1,0 +1,36 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+	description: string;
+	title: string;
+}
+
+const { description, title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta content="width=device-width, initial-scale=1" name="viewport" />
+		<title>{title}</title>
+		<meta content={description} name="description" />
+		<link href="/favicon.ico" rel="icon" sizes="32x32" />
+		<link href="/favicon.svg" rel="icon" type="image/svg+xml" />
+		<link href="/apple-touch-icon.png" rel="apple-touch-icon" />
+	</head>
+	<body>
+		<main id="main">
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style>
+	main {
+		max-width: var(--page-width);
+		margin: 0 auto;
+		padding: var(--space-11) var(--gutter);
+	}
+</style>

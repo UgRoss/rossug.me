@@ -2,7 +2,9 @@
   "recommendations": [
     "astro-build.astro-vscode",
     "dbaeumer.vscode-eslint",
-    "esbenp.prettier-vscode"
-  ],
-  "unwantedRecommendations": []
+    "editorconfig.editorconfig",
+    "esbenp.prettier-vscode",
+    "stylelint.vscode-stylelint",
+    "unifiedjs.vscode-mdx"
+  ]
 }

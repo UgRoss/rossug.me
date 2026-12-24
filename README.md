@@ -1,95 +1,34 @@
 # rossug.me
 
-Personal site of Rostyslav "Ross" Ugryniuk: long-form posts, short "Today I
-Learned" notes, a bio, and a Uses page. A fully static [Astro](https://astro.build)
-site, with no server and no adapter.
-
-## Stack
-
-- Astro 7, static output, MDX for posts
-- Tailwind CSS 4 with the typography plugin; light and dark themes from a
-  single set of `light-dark()` color tokens
-- One React island (the notes search on `/notes/`); every other page ships
-  almost no JavaScript
-- Inter through Astro's Fonts API, images through `astro:assets`
-- Vitest for unit tests, ESLint (with a11y rules) and Prettier
+Personal site of Rostyslav "Ross" Ugryniuk: posts, short notes and a uses page.
+A static [Astro](https://astro.build) site. The rebuild is in progress; the
+stack and the reasons for it are in [docs/stack.md](docs/stack.md).
 
 ## Getting started
 
-Requires Node 22.12 or newer and [pnpm](https://pnpm.io) (the exact version is
-pinned in `package.json`).
+Requires Node 26 and [pnpm](https://pnpm.io).
 
 ```sh
 pnpm install
 pnpm dev        # http://localhost:4321
 ```
 
-| Command            | What it does                                            |
-| :----------------- | :------------------------------------------------------ |
-| `pnpm dev`         | Start the dev server (drafts are visible)               |
-| `pnpm build`       | Build the production site into `dist/`                  |
-| `pnpm preview`     | Serve the production build locally                      |
-| `pnpm check`       | Type-check with `astro check`                           |
-| `pnpm test`        | Run the unit tests (`pnpm test:watch` to watch)         |
-| `pnpm lint`        | Lint with ESLint (`pnpm lint:fix` to autofix)           |
-| `pnpm format`      | Format with Prettier (`pnpm format:check` to verify)    |
-| `pnpm validate`    | Everything CI runs: format check, lint, types, tests, build |
+| Command             | What it does                             |
+| ------------------- | ---------------------------------------- |
+| `pnpm dev`          | Start the dev server                     |
+| `pnpm build`        | Build the site into `dist/`              |
+| `pnpm preview`      | Serve the built site                     |
+| `pnpm validate`     | Run every check except the browser tests |
+| `pnpm test:e2e`     | Run the browser tests against `dist/`    |
+| `pnpm test`         | Unit tests (`pnpm test:watch` to watch)  |
+| `pnpm lint:fix`     | Fix what ESLint and Stylelint can        |
+| `pnpm format`       | Format with Prettier                     |
+| `pnpm deploy:check` | Dry-run the Cloudflare deployment        |
 
-Run `pnpm validate` before committing. GitHub Actions runs the same command on
-pushes to `main` and on pull requests.
+The browser tests need Chromium once: `pnpm exec playwright install chromium`.
 
-## Project structure
+## More
 
-```text
-content/            Markdown and MDX content (not under src/)
-  blog/             Posts
-  notes/            Notes ("Today I Learned")
-  about/            The bio shown on the home page
-src/
-  components/       Astro components, plus the notes island (NoteBrowser.tsx)
-  layouts/          Layout, PostLayout, NoteLayout
-  pages/            Routes
-  data/             Site metadata and the Uses list
-  utils/            Pure helpers, with tests in utils/__tests__/
-  styles/global.css Theme tokens and shared styles
-  content.config.ts Collection schemas
-public/             Icons, default Open Graph card, robots.txt
-docs/adr/           Decision records
-```
-
-## Writing content
-
-Posts (`content/blog/*.md` or `.mdx`) take:
-
-| Field         | Notes                                                |
-| :------------ | :--------------------------------------------------- |
-| `title`       | Required                                             |
-| `date`        | Required, `YYYY-MM-DD`                               |
-| `description` | Required; used for search and social previews        |
-| `image`       | Optional hero image, relative to the file            |
-| `tags`        | Optional list                                        |
-| `draft`       | Optional; `true` hides it from production builds     |
-
-Notes (`content/notes/*.md`) take `title`, `category` (one of `Astro`, `CLI`,
-`Git`, `macOS`, `TypeScript`, enforced by the schema), `pubDate`, and
-optionally `description`, `updateDate` and `draft`. To add a category, add it
-to `noteCategories` in `src/content.config.ts`.
-
-Drafts show up in `pnpm dev` and are left out of production pages, listings and
-the RSS feed.
-
-## Theming
-
-Colors are semantic tokens (`page`, `ink`, `ink-muted`, `line`, `highlight`,
-...) defined once as `light-dark(light, dark)` pairs in `src/styles/global.css`.
-The site follows the system color scheme unless a visitor picks one with the
-toggle. A test checks the WCAG contrast of the token pairs, so a palette edit
-that makes text hard to read fails the build.
-
-## More documentation
-
-- [`CONTEXT.md`](CONTEXT.md): the project's vocabulary (Post, Note, Category,
-  Tag, Draft, ...)
-- [`docs/adr/`](docs/adr): why a few non-obvious choices were made
-- [`AGENTS.md`](AGENTS.md): conventions for working in this repo (also read by
-  coding agents)
+- [CONTEXT.md](CONTEXT.md): vocabulary
+- [docs/adr/](docs/adr): decision records
+- [AGENTS.md](AGENTS.md): conventions, also read by coding agents

@@ -1,0 +1,18 @@
+/** @type {import('stylelint').Config} */
+export default {
+	extends: ['stylelint-config-standard', 'stylelint-config-html/astro'],
+	overrides: [
+		{
+			files: ['src/styles/tokens.css'],
+			rules: {
+				'color-no-hex': null,
+			},
+		},
+	],
+	rules: {
+		// Colours come from tokens.css.
+		'color-no-hex': true,
+		// Token names match the design system, which mixes camelCase and kebab-case.
+		'custom-property-pattern': '^[a-z][a-zA-Z0-9]*(-[a-z0-9]+)*$',
+	},
+};

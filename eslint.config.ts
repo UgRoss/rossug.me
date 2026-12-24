@@ -1,0 +1,40 @@
+import js from '@eslint/js';
+import prettier from 'eslint-config-prettier';
+import astro from 'eslint-plugin-astro';
+import perfectionist from 'eslint-plugin-perfectionist';
+import unusedImports from 'eslint-plugin-unused-imports';
+import { defineConfig } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+
+export default defineConfig(
+	{ ignores: ['dist', '.astro', '.wrangler'] },
+	js.configs.recommended,
+	{
+		extends: [
+			tseslint.configs.strictTypeChecked,
+			tseslint.configs.stylisticTypeChecked,
+		],
+		files: ['**/*.ts', '**/*.astro'],
+		languageOptions: {
+			parserOptions: { extraFileExtensions: ['.astro'], projectService: true },
+		},
+	},
+	astro.configs.recommended,
+	astro.configs['jsx-a11y-strict'],
+	{
+		// The Astro parser has no projectService support, only project.
+		files: ['**/*.astro'],
+		languageOptions: {
+			parserOptions: { project: true, projectService: false },
+		},
+	},
+	perfectionist.configs['recommended-alphabetical'],
+	{
+		plugins: { 'unused-imports': unusedImports },
+		rules: {
+			'no-console': 'error',
+			'unused-imports/no-unused-imports': 'error',
+		},
+	},
+	prettier,
+);

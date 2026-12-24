@@ -1,0 +1,13 @@
+pre-commit:
+  jobs:
+    - name: eslint
+      glob: '*.{ts,astro}'
+      run: pnpm exec eslint --fix {staged_files}
+      stage_fixed: true
+    - name: stylelint
+      glob: 'src/**/*.{css,astro}'
+      run: pnpm exec stylelint --fix {staged_files}
+      stage_fixed: true
+    - name: prettier
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
