@@ -30,3 +30,18 @@ test('a photo straightens and lifts under the pointer', async ({
 	await expect(photo).toHaveCSS('translate', '0px -4px');
 	await expect(photo).toHaveCSS('z-index', '1');
 });
+
+test('a photo stays up while the pointer rests on its lower edge', async ({
+	isMobile,
+	page,
+}) => {
+	test.skip(isMobile, 'Touch screens have no hover.');
+	await page.goto('/');
+	const photo = page.locator('.photos figure').nth(1);
+	const box = await photo.boundingBox();
+	if (!box) throw new Error('The photo is not on the page.');
+	await page.mouse.move(box.x + box.width / 2, box.y + box.height - 8);
+	await expect(photo).toHaveCSS('translate', '0px -4px');
+	await page.mouse.move(box.x + box.width / 2 + 1, box.y + box.height - 8);
+	await expect(photo).toHaveCSS('rotate', '0deg');
+});

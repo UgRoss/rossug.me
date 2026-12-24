@@ -55,8 +55,10 @@ const { photos } = Astro.props;
 		box-shadow: 0 14px 24px -12px rgb(0 0 0 / 35%);
 		color: var(--printFg);
 		transition:
-			rotate 150ms,
-			translate 150ms;
+			rotate 400ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			translate 400ms cubic-bezier(0.2, 0.8, 0.2, 1),
+			z-index 0s 200ms;
+		z-index: 0;
 		rotate: -6deg;
 	}
 
@@ -93,6 +95,14 @@ const { photos } = Astro.props;
 			z-index: 1;
 			rotate: 0deg;
 			translate: 0 -4px;
+			transition-delay: 0s;
+		}
+
+		/* Keeps the pointer on a photo that lifts away from it. */
+		figure:hover::after {
+			position: absolute;
+			inset: 100% 0 -12px;
+			content: '';
 		}
 	}
 
