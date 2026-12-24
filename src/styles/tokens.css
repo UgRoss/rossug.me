@@ -1,0 +1,47 @@
+/* Design tokens, named as in the ugross.dev design system.
+   Light is the default; data-theme="dark" on <html> switches. */
+:root {
+	color-scheme: light;
+
+	--bg: light-dark(#f4f4f2, #22252b);
+	--surface: light-dark(#fff, #2a2e36);
+	--bg2: light-dark(#ebebe8, #2f343d);
+	--bg3: light-dark(#e2e2de, #373d48);
+	--fg: light-dark(#1f2328, #dce0e5);
+	--fgMuted: light-dark(#575d68, #a9afbc);
+	--border: light-dark(#d6d6d1, #3d4350);
+	--borderStrong: light-dark(#80858f, #7d8594);
+	--accent: light-dark(oklch(49% 0.2 265deg), oklch(75% 0.12 265deg));
+	--green: light-dark(oklch(45% 0.11 150deg), oklch(76% 0.12 150deg));
+	--mark: #f2c14e;
+	--caret: #d99a00;
+	--text-xs: 0.75rem;
+	--text-sm: 0.8125rem;
+	--text-md: 0.9375rem;
+	--text-base: 1rem;
+	--text-prose: 1.0625rem;
+	--text-h2: 1.125rem;
+	--text-title: clamp(1.5625rem, 1.2rem + 1.9vw, 2rem);
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-7: 28px;
+	--space-11: 44px;
+	--space-14: 56px;
+	--page-width: 780px;
+	--measure: 64ch;
+	--measure-lede: 33rem;
+	--gutter: clamp(20px, 5vw, 40px);
+	--radius-tag: 2px;
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 10px;
+	--radius-full: 50%;
+}
+
+[data-theme='dark'] {
+	color-scheme: dark;
+}

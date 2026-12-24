@@ -1,122 +1,99 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-type Rgb = [number, number, number];
 type Theme = 'dark' | 'light';
-type Tokens = Record<string, Rgb>;
 
-const css = readFileSync(new URL('../global.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../tokens.css', import.meta.url), 'utf8');
 
-const hexToRgb = (hex: string): Rgb => [
-	parseInt(hex.slice(1, 3), 16),
-	parseInt(hex.slice(3, 5), 16),
-	parseInt(hex.slice(5, 7), 16),
-];
-
-// Every color token must be written as `light-dark(#rrggbb, #rrggbb)`.
-function readTokens(theme: Theme): Tokens {
-	const tokens: Tokens = {};
-	const pattern =
-		/--color-([a-z-]+):\s*light-dark\(\s*(#[0-9a-f]{6})\s*,\s*(#[0-9a-f]{6})\s*\)/g;
-	for (const [, name, light, dark] of css.matchAll(pattern)) {
-		if (!name || !light || !dark) continue;
-		tokens[name] = hexToRgb(theme === 'light' ? light : dark);
-	}
-	return tokens;
-}
-
-function token(tokens: Tokens, name: string): Rgb {
-	const color = tokens[name];
-	if (!color) throw new Error(`Missing color token: ${name}`);
-	return color;
-}
-
-const channel = (value: number) => {
-	const c = value / 255;
-	return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-};
-
-const luminance = ([r, g, b]: Rgb) =>
-	0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-
-const contrast = (a: Rgb, b: Rgb) => {
-	const [la, lb] = [luminance(a), luminance(b)];
-	return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-};
-
-// Matches `color-mix(in srgb, ink 72%, page)`, the prose body color in global.css.
-const mix = (a: Rgb, b: Rgb, weightOfA: number): Rgb => {
-	const blend = (x: number, y: number) =>
-		Math.round(x * weightOfA + y * (1 - weightOfA));
-	return [blend(a[0], b[0]), blend(a[1], b[1]), blend(a[2], b[2])];
-};
-
-// WCAG 2.1 AA: 4.5:1 for text (1.4.3), 3:1 for UI component boundaries (1.4.11).
+// WCAG 2.1 AA: 4.5:1 for text, 3:1 for the edges of controls and focus rings.
 const TEXT = 4.5;
 const BOUNDARY = 3;
-// The hover highlight is the only hover cue on list rows. A light tint reads on
-// white at a lower ratio than a dark tint does on a dark page, which is why the
-// minimums differ.
-const HIGHLIGHT: Record<Theme, number> = { dark: 1.15, light: 1.05 };
 
-describe.each<Theme>(['light', 'dark'])('%s theme contrast', (theme) => {
-	const tokens = readTokens(theme);
-	const ratio = (fg: string, bg: string) =>
-		contrast(token(tokens, fg), token(tokens, bg));
+function contrast(a: string, b: string): number {
+	const [high = 0, low = 0] = [luminance(a), luminance(b)].sort(
+		(x, y) => y - x,
+	);
+	return (high + 0.05) / (low + 0.05);
+}
 
-	it('defines every token as a light-dark() pair', () => {
-		expect(Object.keys(tokens).sort()).toEqual(
-			[
-				'focus',
-				'highlight',
-				'ink',
-				'ink-muted',
-				'ink-strong',
-				'line',
-				'line-faint',
-				'line-strong',
-				'page',
-				'selection',
-				'surface',
-			].sort(),
+function hexLuminance(hex: string): number {
+	const digits = hex.length === 4 ? hex.replace(/[0-9a-f]/g, '$&$&') : hex;
+	const [r = 0, g = 0, b = 0] = [1, 3, 5].map((start) => {
+		const c = parseInt(digits.slice(start, start + 2), 16) / 255;
+		return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+	});
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function luminance(color: string): number {
+	if (/^#(?:[0-9a-f]{3}){1,2}$/.test(color)) return hexLuminance(color);
+	const match = /^oklch\(([\d.]+)% ([\d.]+) ([\d.]+)deg\)$/.exec(color);
+	if (!match) throw new Error(`Unsupported color: ${color}`);
+	const [lightness = 0, chroma = 0, hue = 0] = match.slice(1).map(Number);
+	return oklchLuminance(lightness / 100, chroma, hue);
+}
+
+/** OKLCH to linear sRGB (Björn Ottosson's matrices), clipped to the gamut. */
+function oklchLuminance(lightness: number, chroma: number, hue: number) {
+	const a = chroma * Math.cos((hue * Math.PI) / 180);
+	const b = chroma * Math.sin((hue * Math.PI) / 180);
+	const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+	const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+	const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+	const clip = (value: number) => Math.min(1, Math.max(0, value));
+	return (
+		0.2126 * clip(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s) +
+		0.7152 * clip(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s) +
+		0.0722 * clip(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)
+	);
+}
+
+function token(name: string, theme: Theme): string {
+	const color = String.raw`(#[0-9a-f]+|oklch\([^)]*\))`;
+	const pair = new RegExp(
+		String.raw`--${name}:\s*light-dark\(\s*${color},\s*${color}\s*\)`,
+	).exec(css);
+	const value = theme === 'light' ? pair?.[1] : pair?.[2];
+	if (!value) throw new Error(`Missing light-dark() token: ${name}`);
+	return value;
+}
+
+describe('contrast()', () => {
+	it('matches known ratios', () => {
+		expect(contrast('#fff', '#000000')).toBeCloseTo(21, 5);
+		expect(contrast('oklch(100% 0 0deg)', '#000')).toBeCloseTo(21, 2);
+		// oklch(62.796% 0.25768 29.234deg) is pure red.
+		expect(contrast('oklch(62.796% 0.25768 29.234deg)', '#fff')).toBeCloseTo(
+			contrast('#ff0000', '#fff'),
+			2,
 		);
+	});
+});
+
+describe.each<Theme>(['light', 'dark'])('%s theme', (theme) => {
+	const ratio = (a: string, b: string) =>
+		contrast(token(a, theme), token(b, theme));
+
+	it.each([
+		['fg', 'bg'],
+		['fg', 'surface'],
+		['fg', 'bg2'],
+		['fg', 'bg3'],
+		['fgMuted', 'bg'],
+		['fgMuted', 'surface'],
+		['fgMuted', 'bg2'],
+		['accent', 'bg'],
+		['accent', 'surface'],
+		['green', 'surface'],
+	])('%s text on %s meets AA', (text, background) => {
+		expect(ratio(text, background)).toBeGreaterThanOrEqual(TEXT);
 	});
 
 	it.each([
-		['ink', 'page'],
-		['ink-strong', 'page'],
-		['ink-strong', 'line-faint'],
-		['ink-muted', 'page'],
-		['ink-muted', 'line-faint'],
-		['ink-muted', 'surface'],
-		['ink-muted', 'highlight'],
-		['ink-strong', 'highlight'],
-		['ink', 'selection'],
-		['ink-strong', 'selection'],
-	] as const)('text %s on %s meets AA', (fg, bg) => {
-		expect(ratio(fg, bg)).toBeGreaterThanOrEqual(TEXT);
+		['borderStrong', 'bg'],
+		['borderStrong', 'surface'],
+		['accent', 'bg'],
+	])('%s edge on %s has 3:1', (edge, background) => {
+		expect(ratio(edge, background)).toBeGreaterThanOrEqual(BOUNDARY);
 	});
-
-	it('prose body text meets AA on the page', () => {
-		const body = mix(token(tokens, 'ink'), token(tokens, 'page'), 0.72);
-		expect(contrast(body, token(tokens, 'page'))).toBeGreaterThanOrEqual(TEXT);
-	});
-
-	it('hover highlight is distinguishable from the page', () => {
-		expect(ratio('highlight', 'page')).toBeGreaterThanOrEqual(HIGHLIGHT[theme]);
-	});
-
-	it.each(['page', 'surface'] as const)(
-		'control borders (line-strong) have 3:1 against %s',
-		(bg) => {
-			expect(ratio('line-strong', bg)).toBeGreaterThanOrEqual(BOUNDARY);
-		},
-	);
-
-	it.each(['page', 'surface'] as const)(
-		'focus indicator (focus) has 3:1 against %s',
-		(bg) => {
-			expect(ratio('focus', bg)).toBeGreaterThanOrEqual(BOUNDARY);
-		},
-	);
 });

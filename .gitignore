@@ -33,3 +33,11 @@ pnpm-debug.log*
 # Durable docs live in docs/adr/ and CONTEXT.md and are tracked.
 docs/superpowers/
 docs/internal/
+
+# Cloudflare build output
+.cloudflare/
+.wrangler/
+
+# Playwright output
+playwright-report/
+test-results/

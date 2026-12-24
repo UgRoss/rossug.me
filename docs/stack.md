@@ -1,0 +1,52 @@
+# Stack
+
+A fully static Astro site in strict TypeScript, checked by GitHub Actions and
+hosted on Cloudflare Workers static assets. Everything is free at this size.
+Exact versions are in `package.json`.
+
+| Layer       | Choice                                         | Why                                                        |
+| ----------- | ---------------------------------------------- | ---------------------------------------------------------- |
+| Framework   | Astro 7, static output, no adapter             | Content plus five small behaviours; nothing needs a server |
+| Language    | TypeScript 6, strictest preset                 | [ADR 0003](adr/0003-stay-on-typescript-6.md)               |
+| Runtime     | Node 26 LTS, pnpm 12                           | Current LTS                                                |
+| Content     | Content collections, Zod, MDX                  | A wrong tag or missing date fails the build                |
+| Code blocks | Shiki, built into Astro                        | Highlighted at build time with the design's colours        |
+| Styling     | Plain CSS                                      | [ADR 0002](adr/0002-plain-css-instead-of-tailwind.md)      |
+| Behaviour   | Small TypeScript modules                       | [ADR 0001](adr/0001-no-ui-framework.md)                    |
+| Fonts       | Astro Fonts API, `npm` provider, `@fontsource` | Self-hosted and pinned; the build calls no font service    |
+| Images      | `astro:assets`                                 | Responsive WebP at build time                              |
+| Hosting     | Cloudflare Workers static assets               | Free, unlimited static requests; recommended over Pages    |
+
+## Quality
+
+| Check         | Tool                                                         |
+| ------------- | ------------------------------------------------------------ |
+| Formatting    | Prettier, with the Astro plugin                              |
+| Linting       | ESLint: typescript-eslint strict, Astro, a11y, perfectionist |
+| CSS           | Stylelint                                                    |
+| Types         | `astro check`                                                |
+| Unit tests    | Vitest, for pure logic and token contrast                    |
+| Browser tests | Playwright and axe, against the built site                   |
+| Dead code     | Knip                                                         |
+| Links         | linkinator, internal links only                              |
+
+`pnpm validate` runs all of these except the browser tests, which are
+`pnpm test:e2e`. Lefthook formats and lints staged files before each commit.
+
+## CI and deployment
+
+`.github/workflows/ci.yml` runs `pnpm validate`, the browser tests and a
+Cloudflare dry run on every pull request and on `main`. Actions are pinned to
+commit SHAs and the workflow only has read access.
+
+Nothing is deployed yet. Deployment and branch previews are added once a
+Cloudflare account and the `rossug.me` domain are connected. They will run in
+the same workflow, so nothing ships without passing the checks.
+
+## Not used, on purpose
+
+- **React and Tailwind:** see the decision records.
+- **Biome or Oxlint:** Biome still calls its Astro support experimental.
+- **Cloudflare Pages:** Workers is what Cloudflare recommends for new projects.
+- **Lighthouse CI, visual regression tests, coverage thresholds:** more noise
+  than signal while the design is still moving.
