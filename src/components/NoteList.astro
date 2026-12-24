@@ -1,0 +1,55 @@
+---
+import MonthDate from './MonthDate.astro';
+import SlideList from './SlideList.astro';
+import Tag from './Tag.astro';
+import Title from './Title.astro';
+
+interface Props {
+	rows: { date: Date; href: string; tag: string; title: string }[];
+}
+
+const { rows } = Astro.props;
+---
+
+<SlideList>
+	{rows.map(({ date, href, tag, title }) => (
+		<a data-row data-tag={tag} href={href}>
+			<span class="title">
+				<Title title={title} />
+			</span>
+			<Tag>{tag}</Tag>
+			<MonthDate date={date} />
+		</a>
+	))}
+</SlideList>
+
+<style>
+	a {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		font-size: var(--text-md);
+		line-height: 1.5;
+	}
+
+	.title {
+		flex: 1;
+		min-width: 0;
+	}
+
+	a :global(.date) {
+		min-width: 64px;
+		text-align: right;
+	}
+
+	@media (width <= 520px) {
+		a {
+			flex-wrap: wrap;
+			row-gap: var(--space-1);
+		}
+
+		.title {
+			flex-basis: 100%;
+		}
+	}
+</style>

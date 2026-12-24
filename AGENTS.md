@@ -22,7 +22,7 @@ read it before adding a dependency.
 - Components are `.astro` files, one per design system component. Browser code
   goes in typed modules under `src/scripts/`, because ESLint's type-aware rules
   do not reach inline scripts. No UI framework (ADR 0001).
-- Read collections through helpers that filter drafts, never through
+- Read collections through `src/utils/collections.ts`, which filters drafts, never through
   `getCollection` directly.
 - Content lives in `content/`, not `src/`.
 - Use the words in `CONTEXT.md` in code and content.

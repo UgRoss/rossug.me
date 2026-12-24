@@ -1,0 +1,13 @@
+---
+import { titleParts } from '@/utils/title';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+{titleParts(title).map(({ code, text }) =>
+	code ? <code class="code">{text}</code> : text,
+)}

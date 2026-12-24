@@ -1,0 +1,30 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import PostList from '@/components/PostList.astro';
+import Base from '@/layouts/Base.astro';
+import { getPosts } from '@/utils/collections';
+
+const posts = await getPosts();
+---
+
+<Base
+	description="Posts by Ross Ugryniuk on frontend, and life off-screen."
+	title="Posts"
+>
+	<PageHeader kicker="notes on frontend, and life off-screen" title="Posts" />
+	<section>
+		<PostList
+			rows={posts.map(({ data, id }) => ({
+				aside: data.date,
+				href: `/posts/${id}/`,
+				title: data.title,
+			}))}
+		/>
+	</section>
+</Base>
+
+<style>
+	section {
+		padding-block: var(--space-6) var(--space-14);
+	}
+</style>

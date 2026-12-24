@@ -1,0 +1,61 @@
+---
+/* Put `data-row` on each link inside. */
+---
+
+<div class="slide">
+	<slot />
+</div>
+
+<script>
+	import { initSlideHighlight } from '@/scripts/slide-highlight';
+
+	for (const list of document.querySelectorAll<HTMLElement>('.slide')) {
+		initSlideHighlight(list);
+	}
+</script>
+
+<style>
+	.slide {
+		position: relative;
+	}
+
+	.slide::before {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: var(--w, 0);
+		height: var(--h, 0);
+		transform: translate(var(--x, 0), var(--y, 0));
+		border-radius: var(--radius-md);
+		background: color-mix(in oklch, var(--fg), transparent 93%);
+		content: '';
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+			width 0.22s,
+			height 0.22s,
+			opacity 0.15s;
+	}
+
+	.slide:global(.is-on)::before {
+		opacity: 1;
+	}
+
+	.slide:global(.no-glide)::before {
+		transition: opacity 0.15s;
+	}
+
+	.slide :global([data-row]) {
+		position: relative;
+		margin-inline: calc(var(--space-3) * -1);
+		padding: var(--space-3);
+		border-radius: var(--radius-md);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.slide::before {
+			transition: none;
+		}
+	}
+</style>

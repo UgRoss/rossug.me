@@ -252,6 +252,9 @@ importers:
       prettier-plugin-astro:
         specifier: ^1.1.2
         version: 1.1.2(prettier@3.10.3)
+      shiki:
+        specifier: 4.8.2
+        version: 4.8.2
       stylelint:
         specifier: ^18.3.0
         version: 18.3.0

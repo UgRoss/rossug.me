@@ -1,0 +1,13 @@
+---
+import { formatMonth, isoMonth } from '@/utils/date';
+
+interface Props {
+	date: Date;
+}
+
+const { date } = Astro.props;
+---
+
+<time class="date" datetime={isoMonth(date)}>
+	{formatMonth(date)}
+</time>

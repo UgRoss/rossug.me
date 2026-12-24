@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+import { render } from 'astro:content';
+
+import Article from '@/layouts/Article.astro';
+import { getNotes } from '@/utils/collections';
+import { neighbours } from '@/utils/publishing';
+import { plainTitle } from '@/utils/title';
+
+export const getStaticPaths = (async () => {
+	const entries = await getNotes();
+	return entries.map((entry, index) => ({
+		params: { slug: entry.id },
+		props: { entry, ...neighbours(entries, index) },
+	}));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { entry, newer, older } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const link = (to: typeof newer) =>
+	to && { href: `/notes/${to.id}/`, title: to.data.title };
+---
+
+<Article
+	date={data.date}
+	description={data.description ?? plainTitle(data.title)}
+	newer={link(newer)}
+	older={link(older)}
+	section={{ href: '/notes/', label: 'Notes' }}
+	tags={[data.tag]}
+	title={data.title}
+>
+	<Content />
+</Article>

@@ -2,6 +2,8 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
+import { codeBlock } from './src/utils/code-block';
+
 // remote: false reads the installed @fontsource packages instead of a CDN.
 const provider = fontProviders.npm({ remote: false });
 
@@ -26,7 +28,12 @@ export default defineConfig({
 			weights: [400, 600],
 		},
 	],
+	// Markdown images get a srcset too.
+	image: { layout: 'constrained' },
 	integrations: [mdx(), sitemap()],
+	markdown: {
+		shikiConfig: { theme: 'css-variables', transformers: [codeBlock] },
+	},
 	site: 'https://rossug.me',
 	trailingSlash: 'always',
 });

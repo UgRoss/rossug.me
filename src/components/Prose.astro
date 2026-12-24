@@ -1,0 +1,16 @@
+---
+import '@/styles/code-block.css';
+import '@/styles/prose.css';
+---
+
+<div class="prose">
+	<slot />
+</div>
+
+<script>
+	import { initCopyCode } from '@/scripts/copy-code';
+
+	for (const block of document.querySelectorAll<HTMLElement>('.code-block')) {
+		initCopyCode(block);
+	}
+</script>

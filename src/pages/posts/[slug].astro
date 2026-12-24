@@ -1,0 +1,38 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+import { render } from 'astro:content';
+
+import Article from '@/layouts/Article.astro';
+import { getPosts } from '@/utils/collections';
+import { neighbours } from '@/utils/publishing';
+
+export const getStaticPaths = (async () => {
+	const entries = await getPosts();
+	return entries.map((entry, index) => ({
+		params: { slug: entry.id },
+		props: { entry, ...neighbours(entries, index) },
+	}));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { entry, newer, older } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const link = (to: typeof newer) =>
+	to && { href: `/posts/${to.id}/`, title: to.data.title };
+---
+
+<Article
+	date={data.date}
+	description={data.description}
+	newer={link(newer)}
+	older={link(older)}
+	section={{ href: '/posts/', label: 'Posts' }}
+	tags={data.tags}
+	title={data.title}
+>
+	<Content />
+</Article>

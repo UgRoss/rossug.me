@@ -1,0 +1,39 @@
+---
+import NoteList from '@/components/NoteList.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Search from '@/components/Search.astro';
+import Base from '@/layouts/Base.astro';
+import { getNotes } from '@/utils/collections';
+
+const notes = await getNotes();
+const tags = [...new Set(notes.map(({ data }) => data.tag))];
+---
+
+<Base
+	description="Small things Ross Ugryniuk learned day to day."
+	title="Notes"
+>
+	<PageHeader
+		kicker="today i learned"
+		lede="Small notes I don't want to forget — one line, one lesson, no polish required."
+		title="Notes"
+	/>
+	<section>
+		<Search tags={tags} total={notes.length}>
+			<NoteList
+				rows={notes.map(({ data, id }) => ({
+					date: data.date,
+					href: `/notes/${id}/`,
+					tag: data.tag,
+					title: data.title,
+				}))}
+			/>
+		</Search>
+	</section>
+</Base>
+
+<style>
+	section {
+		padding-bottom: var(--space-14);
+	}
+</style>

@@ -1,0 +1,42 @@
+---
+import MonthDate from './MonthDate.astro';
+import SlideList from './SlideList.astro';
+import Title from './Title.astro';
+
+interface Props {
+	/** `aside` is the date, or a label such as "Newer". */
+	rows: { aside: Date | string; href: string; title: string }[];
+}
+
+const { rows } = Astro.props;
+---
+
+<SlideList>
+	{rows.map(({ aside, href, title }) => (
+		<a data-row href={href}>
+			<span class="title">
+				<Title title={title} />
+			</span>
+			{aside instanceof Date ? (
+				<MonthDate date={aside} />
+			) : (
+				<span class="date">{aside}</span>
+			)}
+		</a>
+	))}
+</SlideList>
+
+<style>
+	a {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-4);
+		line-height: 1.5;
+	}
+
+	.title {
+		font-size: var(--text-base);
+		font-weight: 500;
+	}
+</style>

@@ -1,0 +1,122 @@
+/* The markup comes from src/utils/code-block.ts. Shiki's css-variables theme
+   reads the --astro-code-* properties. */
+.code-block {
+	--astro-code-foreground: var(--fg);
+	--astro-code-background: transparent;
+	--astro-code-token-comment: var(--fgMuted);
+	--astro-code-token-constant: var(--fg);
+	--astro-code-token-function: var(--fg);
+	--astro-code-token-keyword: var(--accent);
+	--astro-code-token-link: var(--fg);
+	--astro-code-token-parameter: var(--fg);
+	--astro-code-token-punctuation: var(--fg);
+	--astro-code-token-string: var(--green);
+	--astro-code-token-string-expression: var(--green);
+	--edge: color-mix(in oklch, var(--fg), transparent 78%);
+
+	margin: 0 0 var(--space-6);
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--surface);
+}
+
+.code-block figcaption {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 32px;
+	padding: 0 var(--space-2) 0 var(--space-3);
+	background: var(--bg2);
+	color: var(--fgMuted);
+	font: var(--text-xs) var(--font-mono);
+}
+
+.code-block button {
+	padding: var(--space-1) var(--space-2);
+	border: 0;
+	border-radius: var(--radius-sm);
+	background: transparent;
+	cursor: pointer;
+}
+
+/* The edge shadow shows while there is more to scroll. Shiki sets an inline
+   background, hence !important. */
+.code-block pre {
+	margin: 0;
+	padding: var(--space-3) 0;
+	overflow-x: auto;
+	background:
+		linear-gradient(to right, var(--surface) 40%, transparent) 0 0 / 48px 100%
+			no-repeat local,
+		linear-gradient(to left, var(--surface) 40%, transparent) 100% 0 / 48px 100%
+			no-repeat local,
+		linear-gradient(to right, var(--edge), transparent) 0 0 / 16px 100%
+			no-repeat scroll,
+		linear-gradient(to left, var(--edge), transparent) 100% 0 / 16px 100%
+			no-repeat scroll !important;
+	font: var(--text-sm) / 1.65 var(--font-mono);
+	counter-reset: ln;
+}
+
+.code-block pre:focus-visible {
+	outline-offset: -2px;
+}
+
+.code-block code {
+	display: block;
+	box-sizing: border-box;
+	width: max-content;
+	min-width: 100%;
+	padding-right: var(--space-4);
+	font: inherit;
+}
+
+.ln {
+	counter-increment: ln;
+}
+
+.ln::before {
+	display: inline-block;
+	width: 2ch;
+	margin: 0 var(--space-4) 0 var(--space-3);
+	color: var(--fgMuted);
+	content: counter(ln);
+	opacity: 0.6;
+	text-align: right;
+}
+
+.ln [style*='token-comment'] {
+	font-style: italic;
+}
+
+@media (scripting: none) {
+	.code-block button {
+		display: none;
+	}
+}
+
+@media (hover: hover) {
+	.code-block button:hover {
+		background: var(--bg3);
+		color: var(--fg);
+	}
+}
+
+@media (pointer: coarse) {
+	.code-block button {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+
+@media (width <= 520px) {
+	.ln::before {
+		display: none;
+	}
+
+	.code-block code {
+		padding-left: var(--space-3);
+	}
+}

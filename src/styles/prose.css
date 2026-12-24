@@ -1,0 +1,122 @@
+/* Plain Markdown output, so elements are styled without classes. */
+.prose {
+	max-width: var(--measure);
+	font-size: var(--text-prose);
+	line-height: 1.7;
+	overflow-wrap: break-word;
+}
+
+.prose > :first-child {
+	margin-top: 0;
+}
+
+.prose :where(p, ul, ol, blockquote, table, figure) {
+	margin: 0 0 var(--space-5);
+}
+
+.prose p {
+	text-wrap: pretty;
+}
+
+.prose h2 {
+	margin: var(--space-11) 0 var(--space-3);
+	font: 600 var(--text-h2) / 1.4 var(--font-mono);
+}
+
+.prose h3 {
+	margin: var(--space-7) 0 var(--space-2);
+	font: 600 var(--text-base) / 1.4 var(--font-mono);
+}
+
+.prose strong {
+	font-weight: 600;
+}
+
+.prose a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in oklch, var(--accent), transparent 65%);
+	text-underline-offset: 4px;
+}
+
+.prose :not(pre) > code {
+	padding: 1px var(--space-1);
+	border-radius: var(--radius-sm);
+	background: color-mix(in oklch, var(--fg), transparent 93%);
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+	overflow-wrap: anywhere;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: var(--space-6);
+}
+
+.prose li + li {
+	margin-top: var(--space-1);
+}
+
+.prose li::marker {
+	color: var(--fgMuted);
+}
+
+.prose blockquote {
+	padding-left: var(--space-6);
+	color: var(--fgMuted);
+	font-style: italic;
+}
+
+.prose blockquote > :last-child {
+	margin-bottom: 0;
+}
+
+.prose img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--radius-md);
+}
+
+.prose table {
+	display: block;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: var(--text-md);
+	line-height: 1.5;
+}
+
+.prose th,
+.prose td {
+	padding: var(--space-2) var(--space-6) var(--space-2) 0;
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose th {
+	color: var(--fgMuted);
+	font: var(--text-sm) / 1.5 var(--font-mono);
+}
+
+.prose hr {
+	width: var(--space-11);
+	margin: var(--space-11) 0;
+	border: 0;
+	border-top: 1px solid var(--borderStrong);
+}
+
+.prose sup {
+	line-height: 0;
+}
+
+.prose .footnotes {
+	margin-top: var(--space-11);
+	color: var(--fgMuted);
+	font-size: var(--text-md);
+}
+
+@media (hover: hover) {
+	.prose a:hover {
+		text-decoration-color: var(--accent);
+	}
+}
