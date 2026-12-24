@@ -8,40 +8,53 @@ test('home shows the intro and the newest posts', async ({ page }) => {
 	await expect(posts.first()).toHaveAttribute('href', '/posts/newest/');
 });
 
-test('phones show the place without the country', async ({
-	isMobile,
+test('the collage describes its photos and hides its decoration', async ({
 	page,
 }) => {
 	await page.goto('/');
-	await expect(page.getByText('Jaipur')).toBeVisible();
-	await expect(page.getByText(', India')).toBeVisible({ visible: !isMobile });
+	const collage = page.locator('.collage');
+	await expect(collage.locator('figcaption')).toHaveText([
+		'Agra, India',
+		'Erciyes, Turkey',
+		'Málaga, Spain',
+	]);
+	await expect(collage.getByRole('img')).toHaveCount(3);
+	await expect(collage.locator('img')).toHaveCount(8);
+	await expect(page.getByText('привіт')).toHaveCount(2);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+		/^hello, hola, привіт/,
+	);
 });
 
-test('a photo straightens and lifts under the pointer', async ({
-	isMobile,
-	page,
-}) => {
-	test.skip(isMobile, 'Touch screens have no hover.');
-	await page.goto('/');
-	const photo = page.locator('.photos figure').nth(1);
-	await expect(photo).toHaveCSS('rotate', '3deg');
-	await photo.hover();
-	await expect(photo).toHaveCSS('rotate', '0deg');
-	await expect(photo).toHaveCSS('translate', '0px -4px');
-	await expect(photo).toHaveCSS('z-index', '1');
-});
+for (const width of [320, 390, 600, 1280]) {
+	test(`the collage fits a ${width.toString()}px screen`, async ({ page }) => {
+		await page.setViewportSize({ height: 900, width });
+		await page.goto('/');
+		const overflow = await page.evaluate(() => {
+			const { clientWidth, scrollWidth } = document.documentElement;
+			return scrollWidth - clientWidth;
+		});
+		expect(overflow).toBe(0);
+	});
+}
 
-test('a photo stays up while the pointer rests on its lower edge', async ({
-	isMobile,
-	page,
-}) => {
-	test.skip(isMobile, 'Touch screens have no hover.');
+test('nothing in the collage covers a caption', async ({ page }) => {
 	await page.goto('/');
-	const photo = page.locator('.photos figure').nth(1);
-	const box = await photo.boundingBox();
-	if (!box) throw new Error('The photo is not on the page.');
-	await page.mouse.move(box.x + box.width / 2, box.y + box.height - 8);
-	await expect(photo).toHaveCSS('translate', '0px -4px');
-	await page.mouse.move(box.x + box.width / 2 + 1, box.y + box.height - 8);
-	await expect(photo).toHaveCSS('rotate', '0deg');
+	const covered = await page.locator('.collage').evaluate((collage) => {
+		for (const stamp of collage.querySelectorAll<HTMLElement>('.stamp')) {
+			stamp.style.pointerEvents = 'auto';
+		}
+		return [...collage.querySelectorAll('figcaption')]
+			.filter((caption) => {
+				caption.scrollIntoView({ block: 'center' });
+				const text = document.createRange();
+				text.selectNodeContents(caption);
+				const { height, left, right, top } = text.getBoundingClientRect();
+				return [left + 2, (left + right) / 2, right - 2].some(
+					(x) => document.elementFromPoint(x, top + height / 2) !== caption,
+				);
+			})
+			.map(({ textContent }) => textContent);
+	});
+	expect(covered).toEqual([]);
 });

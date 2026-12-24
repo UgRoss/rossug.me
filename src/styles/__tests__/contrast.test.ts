@@ -80,6 +80,7 @@ describe('fixed colours', () => {
 	it.each([
 		['markFg', 'mark'],
 		['printFg', 'print'],
+		['noteFg', 'note'],
 	])('%s text on %s meets AA', (text, background) => {
 		expect(contrast(fixed(text), fixed(background))).toBeGreaterThanOrEqual(
 			TEXT,

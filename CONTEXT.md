@@ -29,6 +29,16 @@ _Avoid_: Excerpt
 The personal introduction at the top of the home page.
 _Avoid_: Bio, About
 
+**Collage**:
+The picture at the top of the home page: travel photos, a Stamp for each hobby
+and a torn note.
+_Avoid_: Photo cards, hero
+
+**Stamp**:
+A small engraved postage stamp in the Collage that stands for one hobby. Purely
+decorative.
+_Avoid_: Sticker
+
 **Uses**:
 The page listing hardware, software and how they are set up.
 _Avoid_: Setup, gear

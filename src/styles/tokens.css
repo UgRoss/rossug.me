@@ -14,13 +14,13 @@
 	--accent: light-dark(oklch(49% 0.2 265deg), oklch(75% 0.12 265deg));
 	--green: light-dark(oklch(45% 0.11 150deg), oklch(76% 0.12 150deg));
 	--mark: #f2c14e;
-	--caret: #d99a00;
 
-	/* Same in both themes: text on --mark, and the photo prints. */
+	/* Same in both themes: text on --mark, and the collage. */
 	--markFg: #1f2328;
 	--print: #fff;
 	--printFg: #575d68;
-	--printBorder: #d6d6d1;
+	--note: #fdf6df;
+	--noteFg: #22409c;
 	--text-xs: 0.75rem;
 	--text-sm: 0.8125rem;
 	--text-md: 0.9375rem;

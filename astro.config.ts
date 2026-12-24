@@ -32,7 +32,7 @@ export default defineConfig({
 			name: 'IBM Plex Mono',
 			provider,
 			styles: ['normal'],
-			subsets: ['latin'],
+			subsets: ['latin', 'cyrillic'],
 			weights: [400, 600],
 		},
 	],
