@@ -2,38 +2,27 @@
 import PageHeader from '@/components/PageHeader.astro';
 import Pager from '@/components/Pager.astro';
 import PostList from '@/components/PostList.astro';
+import { perPage, site } from '@/config';
 import Base from '@/layouts/Base.astro';
 import { getPosts } from '@/utils/collections';
+import { postRow } from '@/utils/entries';
+import { inlineScript } from '@/utils/inline-script';
 
 const posts = await getPosts();
+const script = await inlineScript('posts');
+Astro.csp?.insertScriptHash(script.hash);
 ---
 
-<Base
-	description="Posts by Ross Ugryniuk on frontend, and life off-screen."
-	title="Posts"
->
+<Base description={`${site.tagline} By ${site.name}.`} title="Posts">
 	<PageHeader kicker="notes on frontend, and life off-screen" title="Posts" />
 	<section class="posts">
 		<div class="list">
-			<PostList
-				rows={posts.map(({ data, id }) => ({
-					aside: data.date,
-					href: `/posts/${id}/`,
-					title: data.title,
-				}))}
-			/>
+			<PostList rows={posts.map(postRow)} />
 		</div>
-		<Pager label="Pages of posts" perPage={8} />
-		<p class="sr-only" role="status"></p>
+		<Pager label="Pages of posts" perPage={perPage.posts} />
+		<script is:inline set:html={script.code} />
 	</section>
 </Base>
-
-<script>
-	import { initPostsPages } from '@/scripts/posts-pages';
-
-	const root = document.querySelector<HTMLElement>('.posts');
-	if (root) initPostsPages(root);
-</script>
 
 <style>
 	section {

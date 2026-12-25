@@ -12,6 +12,31 @@ test('the feed lists published posts, newest first', async ({ request }) => {
 	]);
 });
 
+test('the notes have their own feed', async ({ page, request }) => {
+	const text = await (await request.get('/notes/rss.xml')).text();
+	expect(text).toContain('https://rossug.me/notes/switch/');
+	await page.goto('/');
+	await expect(
+		page.locator('link[type="application/rss+xml"][href="/notes/rss.xml"]'),
+	).toHaveCount(1);
+});
+
+test('drafts stay out of the feeds, the sitemap and the lists', async ({
+	request,
+}) => {
+	for (const path of [
+		'/rss.xml',
+		'/notes/rss.xml',
+		'/sitemap-0.xml',
+		'/posts/',
+		'/notes/',
+	]) {
+		const response = await request.get(path);
+		expect(response.ok(), path).toBe(true);
+		expect(await response.text(), path).not.toContain('unfinished');
+	}
+});
+
 test('robots.txt points to the sitemap', async ({ request }) => {
 	const text = await (await request.get('/robots.txt')).text();
 	expect(text).toContain('Sitemap: https://rossug.me/sitemap-index.xml');
@@ -20,6 +45,8 @@ test('robots.txt points to the sitemap', async ({ request }) => {
 for (const [path, type] of [
 	['/', 'website'],
 	['/posts/newest/', 'article'],
+	['/posts/oldest/', 'article'],
+	['/notes/switch/', 'article'],
 ] as const) {
 	test(`${path} has a link preview`, async ({ page, request }) => {
 		await page.goto(path);
@@ -31,5 +58,8 @@ for (const [path, type] of [
 		const image = new URL((await meta('og:image')) ?? '');
 		const response = await request.get(image.pathname);
 		expect(response.headers()['content-type']).toMatch(/^image\/(png|jpeg)$/);
+		if (path === '/posts/oldest/') {
+			expect(image.pathname).toBe('/og/posts/oldest.png');
+		}
 	});
 }

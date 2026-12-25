@@ -33,6 +33,45 @@ test('the stored theme applies before the first paint', async ({ page }) => {
 	await expect(page.locator('html')).toHaveAttribute('data-early', 'dark');
 });
 
+test('the browser bar follows the theme', async ({ page }) => {
+	await page.goto('/');
+	const bars = () =>
+		page
+			.locator('meta[name="theme-color"]')
+			.evaluateAll((metas) =>
+				metas.map((meta) => (meta as HTMLMetaElement).content),
+			);
+	const [light, dark] = await bars();
+	expect(light).not.toBe(dark);
+	await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+	expect(await bars()).toEqual([dark, dark]);
+	await page.reload();
+	expect(await bars()).toEqual([dark, dark]);
+});
+
+test('a page kept for Back picks up a later choice', async ({ page }) => {
+	await page.goto('/');
+	await page.evaluate(() => {
+		localStorage.setItem('theme', 'dark');
+		// Playwright turns the back/forward cache off, so act it out.
+		window.dispatchEvent(
+			new PageTransitionEvent('pageshow', { persisted: true }),
+		);
+	});
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+	await expect(
+		page.getByRole('button', { name: 'Switch to light theme' }),
+	).toBeVisible();
+});
+
+test('another tab follows the choice', async ({ context, page }) => {
+	await page.goto('/');
+	const other = await context.newPage();
+	await other.goto('/uses/');
+	await other.getByRole('button', { name: 'Switch to dark theme' }).click();
+	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
 test('the toggle label follows the system theme', async ({ page }) => {
 	await page.goto('/');
 	await page.emulateMedia({ colorScheme: 'dark' });

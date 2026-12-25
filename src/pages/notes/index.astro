@@ -3,15 +3,20 @@ import NoteList from '@/components/NoteList.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Pager from '@/components/Pager.astro';
 import Search from '@/components/Search.astro';
+import { perPage, site } from '@/config';
 import Base from '@/layouts/Base.astro';
 import { getNotes } from '@/utils/collections';
+import { noteRow } from '@/utils/entries';
+import { inlineScript } from '@/utils/inline-script';
 
 const notes = await getNotes();
+const script = await inlineScript('notes');
+Astro.csp?.insertScriptHash(script.hash);
 const tags = [...new Set(notes.map(({ data }) => data.tag))];
 ---
 
 <Base
-	description="Small things Ross Ugryniuk learned day to day."
+	description={`Small things ${site.name} learned day to day.`}
 	title="Notes"
 >
 	<PageHeader
@@ -21,16 +26,10 @@ const tags = [...new Set(notes.map(({ data }) => data.tag))];
 	/>
 	<section>
 		<Search tags={tags} total={notes.length}>
-			<NoteList
-				rows={notes.map(({ data, id }) => ({
-					date: data.date,
-					href: `/notes/${id}/`,
-					tag: data.tag,
-					title: data.title,
-				}))}
-			/>
-			<Pager label="Pages of notes" perPage={15} />
+			<NoteList rows={notes.map(noteRow)} />
+			<Pager label="Pages of notes" perPage={perPage.notes} />
 		</Search>
+		<script is:inline set:html={script.code} />
 	</section>
 </Base>
 

@@ -1,16 +1,31 @@
+import { matchSorter, rankings } from 'match-sorter';
+
 export interface NotesFilter {
 	query: string;
 	tag: null | string;
 }
 
-export const matches = (
-	note: { tag: string; title: string },
+/**
+ * The notes that have the tag and every word of the query, best match first.
+ * Equal matches keep the order they came in.
+ */
+export const findNotes = <T extends { tag: string; title: string }>(
+	notes: readonly T[],
 	{ query, tag }: NotesFilter,
-) =>
-	(tag === null || note.tag === tag) &&
-	`${note.title} ${note.tag}`
-		.toLowerCase()
-		.includes(query.trim().toLowerCase());
+): T[] =>
+	query
+		.trim()
+		.split(/\s+/)
+		.filter((word) => word !== '')
+		.reduceRight<T[]>(
+			(found, word) =>
+				matchSorter(found, word, {
+					baseSort: (a, b) => a.index - b.index,
+					keys: ['title', 'tag'],
+					threshold: rankings.CONTAINS,
+				}),
+			notes.filter((note) => tag === null || note.tag === tag),
+		);
 
 /** Reads `?tag=css&q=has`. A tag that no note has is ignored. */
 export const readFilter = (

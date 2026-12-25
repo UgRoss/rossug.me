@@ -45,5 +45,23 @@ export default defineConfig(
 			'unused-imports/no-unused-imports': 'error',
 		},
 	},
+	{
+		files: ['src/**/*.{ts,astro}'],
+		ignores: ['src/utils/collections.ts'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					paths: [
+						{
+							importNames: ['getCollection', 'getEntry'],
+							message: 'Use src/utils/collections.ts, which leaves out drafts.',
+							name: 'astro:content',
+						},
+					],
+				},
+			],
+		},
+	},
 	prettier,
 );

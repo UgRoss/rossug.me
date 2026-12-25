@@ -3,16 +3,17 @@ import type { ImageMetadata } from 'astro';
 
 import { Image } from 'astro:assets';
 
+import { layout } from '@/config';
+
 import Icon from './Icon.astro';
 
 interface Props {
 	label: string;
 	photos: {
 		alt: string;
-		by: string;
 		caption: string;
+		credit?: { name: string; url: string };
 		src: ImageMetadata;
-		url: string;
 	}[];
 }
 
@@ -24,19 +25,19 @@ const position = (index: number) =>
 
 <section aria-label={label} aria-roledescription="carousel" class="gallery">
 	<div aria-label={label} class="track" role="group" tabindex="0">
-		{photos.map(({ alt, by, caption, src, url }, index) => (
+		{photos.map(({ alt, caption, credit, src }, index) => (
 			<figure
 				aria-label={position(index)}
 				aria-roledescription="slide"
-				data-by={by}
+				data-by={credit?.name}
 				data-caption={caption}
-				data-url={url}
+				data-url={credit?.url}
 				role="group"
 			>
 				<Image
 					alt={alt}
 					loading={index === 0 ? 'eager' : 'lazy'}
-					sizes="(width >= 780px) 700px, calc(100vw - 40px)"
+					sizes={`(width >= ${layout.page.toString()}px) ${layout.content.toString()}px, calc(100vw - 40px)`}
 					src={src}
 					widths={[400, 700, 1050, 1400]}
 				/>
@@ -47,20 +48,26 @@ const position = (index: number) =>
 		<div class="bar">
 			<p aria-live="polite">
 				<span class="caption">{first.caption}</span>{' '}
-				<span class="credit">
+				<span class="credit" hidden={!first.credit}>
 					Photo:{' '}
-					<a class="link" href={first.url}>
-						{first.by}
+					<a class="link" href={first.credit?.url}>
+						{first.credit?.name}
 					</a>
 				</span>
 			</p>
 			<span class="date position">{position(0)}</span>
-			<button aria-disabled="true" aria-label="Previous photo" type="button">
+			<button
+				aria-disabled="true"
+				aria-label="Previous photo"
+				class="icon-button"
+				type="button"
+			>
 				<Icon symbol="left" />
 			</button>
 			<button
 				aria-disabled={photos.length < 2 ? 'true' : 'false'}
 				aria-label="Next photo"
+				class="icon-button"
 				type="button"
 			>
 				<Icon symbol="right" />
@@ -123,42 +130,14 @@ const position = (index: number) =>
 		color: var(--fgMuted);
 	}
 
-	button {
-		flex: none;
-		width: 36px;
-		height: 36px;
-		display: grid;
-		place-items: center;
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-full);
-		background: var(--bg2);
-		color: var(--fg);
-		font-size: var(--text-base);
-		cursor: pointer;
-	}
-
-	button[aria-disabled='true'] {
-		cursor: default;
-		opacity: 0.35;
-	}
-
 	@media (scripting: none) {
 		.bar {
 			display: none;
 		}
-	}
 
-	@media (hover: hover) {
-		button:not([aria-disabled='true']):hover {
-			background: var(--bg3);
-		}
-	}
-
-	@media (pointer: coarse) {
-		button {
-			width: 44px;
-			height: 44px;
+		/* The only sign that there are more photos. */
+		.track {
+			scrollbar-width: auto;
 		}
 	}
 
@@ -166,6 +145,28 @@ const position = (index: number) =>
 		.credit {
 			display: block;
 			margin: 0;
+		}
+	}
+
+	/* Every photo, one below the other, since paper does not scroll. */
+	@media print {
+		.track {
+			display: block;
+			overflow: visible;
+			border: 0;
+		}
+
+		figure {
+			margin-bottom: var(--space-4);
+			break-inside: avoid;
+		}
+
+		figure::after {
+			content: attr(data-caption);
+		}
+
+		.bar {
+			display: none;
 		}
 	}
 </style>

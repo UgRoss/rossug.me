@@ -6,9 +6,15 @@ import { Font, getImage } from 'astro:assets';
 
 import Footer from '@/components/Footer.astro';
 import Nav from '@/components/Nav.astro';
-import { THEME_STORAGE_KEY } from '@/scripts/theme';
+import { site } from '@/config';
+import { pageColors } from '@/scripts/theme';
+import { CARD } from '@/utils/card';
+import { showDrafts } from '@/utils/collections';
+import { inlineScript } from '@/utils/inline-script';
 
 interface Props {
+	/** A link preview card from src/pages/og, for pages without an image. */
+	card?: string;
 	description: string;
 	/** Shown in link previews in place of the site's own card. */
 	image?: ImageMetadata;
@@ -20,42 +26,47 @@ interface Props {
 	title?: string;
 }
 
-const SITE_NAME = 'Ross Ugryniuk';
-
-const { description, image, noindex = false, published, title } = Astro.props;
+const { card = 'site', description, image, published, title } = Astro.props;
+// Previews show drafts, so search engines stay out of all of them.
+const noindex = showDrafts || Astro.props.noindex;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 // Not every site that shows link previews reads WebP.
-const card = image
+const preview = image
 	? await getImage({
+			...CARD,
 			fit: 'cover',
 			format: 'png',
-			height: 630,
 			layout: 'none',
 			src: image,
-			width: 1200,
 		})
-	: { src: '/og.png' };
+	: { src: `/og/${card}.png` };
+
+const themeScript = await inlineScript('theme');
+Astro.csp?.insertScriptHash(themeScript.hash);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={site.language}>
 	<head>
 		<meta charset="utf-8" />
 		<meta content="width=device-width, initial-scale=1" name="viewport" />
-		<title>{title ? `${title} | ${SITE_NAME}` : SITE_NAME}</title>
+		<title>{title ? `${title} | ${site.name}` : site.name}</title>
 		<meta content={description} name="description" />
 		{noindex ? (
 			<meta content="noindex" name="robots" />
 		) : (
 			<link href={canonical} rel="canonical" />
 		)}
-		<meta content={title ?? SITE_NAME} property="og:title" />
+		<meta content={title ?? site.name} property="og:title" />
 		<meta content={description} property="og:description" />
 		<meta content={canonical} property="og:url" />
-		<meta content={SITE_NAME} property="og:site_name" />
+		<meta content={site.name} property="og:site_name" />
 		<meta content={published ? 'article' : 'website'} property="og:type" />
-		<meta content={new URL(card.src, Astro.site)} property="og:image" />
+		<meta content={new URL(preview.src, Astro.site)} property="og:image" />
+		<meta content={CARD.width.toString()} property="og:image:width" />
+		<meta content={CARD.height.toString()} property="og:image:height" />
+		<meta content={title ?? site.name} property="og:image:alt" />
 		<meta content="summary_large_image" name="twitter:card" />
 		{published && (
 			<meta
@@ -66,7 +77,13 @@ const card = image
 		<link
 			href="/rss.xml"
 			rel="alternate"
-			title={SITE_NAME}
+			title={`Posts by ${site.name}`}
+			type="application/rss+xml"
+		/>
+		<link
+			href="/notes/rss.xml"
+			rel="alternate"
+			title={`Notes by ${site.name}`}
 			type="application/rss+xml"
 		/>
 		<link href="/favicon.ico" rel="icon" sizes="32x32" />
@@ -80,17 +97,15 @@ const card = image
 			cssVariable="--font-mono"
 			preload={[{ style: 'normal', subset: 'latin', weight: 600 }]}
 		/>
-		{/* Applies a stored theme before first paint, so it has to be inline. */}
-		<script define:vars={{ THEME_STORAGE_KEY }} is:inline>
-			try {
-				const theme = localStorage.getItem(THEME_STORAGE_KEY);
-				if (theme === 'light' || theme === 'dark') {
-					document.documentElement.dataset.theme = theme;
-				}
-			} catch {
-				// Storage can be blocked; the system theme applies.
-			}
-		</script>
+		{(['light', 'dark'] as const).map((theme) => (
+			<meta
+				content={pageColors[theme]}
+				media={`(prefers-color-scheme: ${theme})`}
+				name="theme-color"
+			/>
+		))}
+		{/* Applies a stored theme before the page is drawn. */}
+		<script is:inline set:html={themeScript.code} />
 	</head>
 	<body>
 		<a class="skip" href="#main">

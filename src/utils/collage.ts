@@ -1,3 +1,5 @@
+import { layout } from '../config';
+
 export interface Piece {
 	/** Up to 520px wide. */
 	phone: Spot;
@@ -13,9 +15,6 @@ interface Spot {
 	y: number;
 }
 
-// The widest the collage gets: --page-width minus a --gutter on each side.
-const MAX_WIDTH = 700;
-
 /** Custom properties that Collage.astro places a piece with. */
 export const pieceStyle = ({ phone, turn, wide }: Piece) => ({
 	'--phone-w': `${phone.width.toString()}%`,
@@ -29,9 +28,9 @@ export const pieceStyle = ({ phone, turn, wide }: Piece) => ({
 
 /** Image props that match the size a piece is shown at. */
 export const pieceImage = ({ phone, wide }: Piece) => {
-	const width = Math.round((MAX_WIDTH * wide.width) / 100);
+	const width = Math.round((layout.content * wide.width) / 100);
 	return {
-		sizes: `(width >= 780px) ${width.toString()}px, (width > 520px) ${wide.width.toString()}vw, ${phone.width.toString()}vw`,
+		sizes: `(width >= ${layout.page.toString()}px) ${width.toString()}px, (width > ${layout.phone.toString()}px) ${wide.width.toString()}vw, ${phone.width.toString()}vw`,
 		widths: [1, 1.5, 2].map((density) => Math.round(width * density)),
 	};
 };

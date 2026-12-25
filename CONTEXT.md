@@ -22,7 +22,7 @@ _Avoid_: Category, topic
 
 **Description**:
 A short summary written separately from the body. It feeds the page's meta
-description and the feed.
+description and the posts feed.
 _Avoid_: Excerpt
 
 **Intro**:
@@ -46,7 +46,11 @@ _Avoid_: Setup, gear
 **Colophon**:
 The page crediting the typefaces, photos and influences behind the site.
 
+**Card**:
+The image shown when a page is shared, drawn from its title at build time.
+_Avoid_: OG image, thumbnail
+
 **Draft**:
 A Post or Note with `draft: true` in its frontmatter. Drafts render in
-`astro dev` and in Cloudflare's branch previews. They are left out of
-production builds, so they never reach pages, listings, the feed or the sitemap.
+`astro dev` and in Cloudflare's branch previews, with a label. They are left out of
+production builds, so they never reach pages, listings, the feeds or the sitemap.

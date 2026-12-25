@@ -18,6 +18,10 @@ const { label, perPage } = Astro.props;
 			<Icon symbol="left" />
 			Prev
 		</a>
+		<span class="date position">
+			<span class="sr-only">Page</span>
+			<span class="count" />
+		</span>
 		<a data-row href="?page=2" rel="next">
 			Next
 			<Icon symbol="right" />
@@ -32,8 +36,16 @@ const { label, perPage } = Astro.props;
 		font-size: var(--text-md);
 	}
 
+	/* Fixed columns, so the count stays put when a link is missing. */
 	nav :global(.slide) {
-		display: flex;
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+		align-items: center;
+	}
+
+	.position {
+		grid-column: 2;
+		grid-row: 1;
 	}
 
 	a {
@@ -44,8 +56,14 @@ const { label, perPage } = Astro.props;
 		min-height: 44px;
 	}
 
-	a[data-row][rel='next'] {
-		margin-left: auto;
+	a[rel='prev'] {
+		justify-self: start;
+	}
+
+	a[rel='next'] {
+		grid-column: 3;
+		grid-row: 1;
+		justify-self: end;
 	}
 
 	@media (hover: hover) {

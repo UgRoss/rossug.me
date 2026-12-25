@@ -8,6 +8,7 @@ export const showPage = (
 	pager: HTMLElement,
 	rows: readonly HTMLElement[],
 	wanted: number,
+	search: string,
 ) => {
 	const perPage = Number(pager.dataset.perPage);
 	const { end, page, pages, start } = pageOf(rows.length, perPage, wanted);
@@ -19,10 +20,12 @@ export const showPage = (
 		const link = pager.querySelector<HTMLAnchorElement>(`[rel="${rel}"]`);
 		if (!link) return;
 		link.hidden = to < 1 || to > pages;
-		link.href = location.pathname + writePage(location.search, to);
+		link.href = location.pathname + writePage(search, to);
 	};
 	point('prev', page - 1);
 	point('next', page + 1);
+	const count = pager.querySelector('.count');
+	if (count) count.textContent = `${page.toString()} / ${pages.toString()}`;
 	pager.hidden = pages === 1;
 
 	return { page, pages };

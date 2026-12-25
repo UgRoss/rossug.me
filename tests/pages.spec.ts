@@ -8,6 +8,7 @@ const pages = [
 	'/uses/',
 	'/colophon/',
 	'/posts/newest/',
+	'/notes/?tag=git',
 	'/notes/switch/',
 	'/missing/',
 ];
@@ -85,6 +86,21 @@ test('no page scrolls sideways at 320px', async ({ page }) => {
 		);
 		expect(overflow, path).toBeLessThanOrEqual(0);
 	}
+});
+
+test('the menu wraps when the text is large', async ({ page }) => {
+	await page.setViewportSize({ height: 800, width: 390 });
+	await page.goto('/');
+	await page.locator('html').evaluate((root) => {
+		root.style.fontSize = '32px';
+	});
+	const nav = page.getByRole('navigation', { name: 'Main' });
+	const edges = await nav
+		.locator('a, button')
+		.evaluateAll((items) =>
+			items.map((item) => item.getBoundingClientRect().right),
+		);
+	expect(Math.max(...edges)).toBeLessThanOrEqual(390);
 });
 
 test('fonts are self-hosted and few are preloaded', async ({

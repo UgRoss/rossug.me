@@ -18,18 +18,33 @@ interface Neighbour {
 
 // Shared by Posts and Notes.
 interface Props {
+	card: string;
 	date: Date;
 	description: string;
+	draft: boolean;
 	image?: ImageMetadata;
 	newer?: Neighbour;
 	older?: Neighbour;
 	section: { href: string; label: string };
+	/** Where a tag leads, if anywhere. */
+	tagHref?: (tag: string) => string;
 	tags: string[];
 	title: string;
 }
 
-const { date, description, image, newer, older, section, tags, title } =
-	Astro.props;
+const {
+	card,
+	date,
+	description,
+	draft,
+	image,
+	newer,
+	older,
+	section,
+	tagHref,
+	tags,
+	title,
+} = Astro.props;
 
 const more = [
 	...(newer ? [{ ...newer, aside: 'Newer' }] : []),
@@ -38,23 +53,29 @@ const more = [
 ---
 
 <Base
+	card={card}
 	description={description}
 	image={image}
 	published={date}
 	title={plainTitle(title)}
 >
 	<article>
-		<a aria-label={`Back to ${section.label}`} class="back" href={section.href}>
+		<a
+			aria-label={`Back to ${section.label}`}
+			class="back tap"
+			href={section.href}
+		>
 			<Icon symbol="left" />
 			<span>{section.label}</span>
 		</a>
-		<h1>
+		<h1 class="page-title">
 			<Title title={title} />
 		</h1>
 		<div class="meta">
 			<MonthDate date={date} />
+			{draft && <Tag>draft</Tag>}
 			{tags.map((tag) => (
-				<Tag>{tag}</Tag>
+				<Tag href={tagHref?.(tag)}>{tag}</Tag>
 			))}
 		</div>
 		<Prose>
@@ -68,6 +89,13 @@ const more = [
 	)}
 </Base>
 
+<script>
+	import { initBackLink } from '@/scripts/list-address';
+
+	const link = document.querySelector<HTMLAnchorElement>('a.back');
+	if (link) initBackLink(link);
+</script>
+
 <style>
 	article {
 		max-width: var(--measure);
@@ -76,7 +104,6 @@ const more = [
 	}
 
 	.back {
-		position: relative;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
@@ -85,11 +112,7 @@ const more = [
 	}
 
 	h1 {
-		margin: var(--space-7) 0 var(--space-3);
-		font: 600 var(--text-title) / 1.3 var(--font-mono);
-		letter-spacing: -0.01em;
-		overflow-wrap: break-word;
-		text-wrap: balance;
+		margin-top: var(--space-7);
 	}
 
 	.meta {
@@ -110,16 +133,6 @@ const more = [
 	@media (hover: hover) {
 		.back:hover {
 			color: var(--fg);
-		}
-	}
-
-	@media (pointer: coarse) {
-		.back::after {
-			position: absolute;
-			inset: 50% -6px auto;
-			height: 44px;
-			transform: translateY(-50%);
-			content: '';
 		}
 	}
 </style>

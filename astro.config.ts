@@ -2,7 +2,9 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
+import { site } from './src/config';
 import { codeBlock } from './src/utils/code-block';
+import { markdownProcessor } from './src/utils/markdown';
 
 // remote: false reads the installed @fontsource packages instead of a CDN.
 const provider = fontProviders.npm({ remote: false });
@@ -40,6 +42,7 @@ export default defineConfig({
 	image: { layout: 'constrained' },
 	integrations: [mdx(), sitemap()],
 	markdown: {
+		processor: markdownProcessor,
 		shikiConfig: { theme: 'css-variables', transformers: [codeBlock] },
 	},
 	// Only the site's own scripts run. Astro adds a hash for each inline one.
@@ -62,6 +65,6 @@ export default defineConfig({
 			},
 		},
 	},
-	site: 'https://rossug.me',
+	site: site.url,
 	trailingSlash: 'always',
 });

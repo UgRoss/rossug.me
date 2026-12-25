@@ -1,3 +1,13 @@
-<span class="tag">
+---
+interface Props {
+	/** Leave out where the tag leads nowhere. */
+	href?: string;
+}
+
+const { href } = Astro.props;
+const Element = href ? 'a' : 'span';
+---
+
+<Element class:list={['tag', { tap: href }]} href={href}>
 	<slot />
-</span>
+</Element>

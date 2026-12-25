@@ -1,0 +1,44 @@
+@media print {
+	[data-theme] {
+		color-scheme: light;
+	}
+
+	body {
+		background: none;
+	}
+
+	nav,
+	footer,
+	.skip,
+	.back,
+	.anchor,
+	.controls,
+	.code-block button {
+		display: none !important;
+	}
+
+	.prose h2,
+	.prose h3,
+	.code-block figcaption {
+		break-after: avoid;
+	}
+
+	.prose :is(img, tr) {
+		break-inside: avoid;
+	}
+
+	.code-block pre {
+		background: none !important;
+	}
+
+	/* Paper does not scroll. */
+	.code-block code {
+		width: auto;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.prose .table {
+		overflow: visible;
+	}
+}

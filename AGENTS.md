@@ -23,8 +23,13 @@ read it before adding a dependency.
 - Components are `.astro` files, one per design system component. Browser code
   goes in typed modules under `src/scripts/`, because ESLint's type-aware rules
   do not reach inline scripts. No UI framework (ADR 0001).
+- The site's name, address, page sizes and layout widths are in `src/config.ts`.
+  Colours and sizes stay in `src/styles/tokens.css`; a unit test keeps the
+  widths and the browser bar colours that both need in step.
+- A script that has to run before the first paint goes in `src/scripts/inline/`
+  and through `src/utils/inline-script.ts`. Everything else is a normal module.
 - Read collections through `src/utils/collections.ts`, which filters drafts,
-  never through `getCollection` directly.
+  never through `getCollection` directly. ESLint enforces this.
 - Content lives in `content/`, not `src/`.
 - Use the words in `CONTEXT.md` in code and content.
 

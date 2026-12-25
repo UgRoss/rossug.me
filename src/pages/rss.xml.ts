@@ -1,23 +1,12 @@
 import type { APIRoute } from 'astro';
 
-import rss from '@astrojs/rss';
-
+import { site } from '@/config';
 import { getPosts } from '@/utils/collections';
-import { plainTitle } from '@/utils/title';
+import { feed } from '@/utils/feed';
 
-export const GET: APIRoute = async ({ site }) => {
-	const posts = await getPosts();
-	return rss({
-		customData: '<language>en</language>',
-		description: 'Posts on frontend, and life off-screen.',
-		items: posts.map(({ data, id }) => ({
-			categories: data.tags,
-			description: data.description,
-			link: `/posts/${id}/`,
-			pubDate: data.date,
-			title: plainTitle(data.title),
-		})),
-		site: site ?? '',
-		title: 'Ross Ugryniuk',
+export const GET: APIRoute = async () =>
+	feed({
+		description: site.tagline,
+		entries: await getPosts(),
+		title: site.name,
 	});
-};

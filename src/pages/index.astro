@@ -2,15 +2,20 @@
 import Collage from '@/components/Collage.astro';
 import Intro from '@/components/Intro.astro';
 import PostList from '@/components/PostList.astro';
+import { perPage, site } from '@/config';
 import Base from '@/layouts/Base.astro';
 import { getPosts } from '@/utils/collections';
+import { postRow } from '@/utils/entries';
 
 import { collage, greetings } from '../../content/home';
+import Body from '../../content/intro.mdx';
 
-const posts = (await getPosts()).slice(0, 3);
+const posts = (await getPosts()).slice(0, perPage.home);
 ---
 
-<Base description="Ross Ugryniuk, frontend engineer in Spain. Posts, short notes, and the tools I use.">
+<Base
+	description={`${site.name}, frontend engineer in Spain. Posts, short notes, and the tools I use.`}
+>
 	<header>
 		<Collage {...collage} />
 		<h1>
@@ -23,46 +28,12 @@ const posts = (await getPosts()).slice(0, 3);
 			<span aria-hidden="true">👋</span>
 		</h1>
 		<Intro>
-			<p>
-				I’m Rostyslav (or just Ross). Frontend engineer who loves building
-				interfaces that feel fast, clean, and just right. React and TypeScript
-				are my daily tools.
-			</p>
-			<p>
-				Ukrainian living in sunny Spain with my little family. Remote work,
-				questionable keyboard spending habits, and a tendency to over-engineer
-				my personal workspace.
-			</p>
-			<p>
-				Outside of work I’m into: custom mechanical keyboards, snowboarding,
-				padel, investing, cooking, and traveling with family whenever we can.
-			</p>
-			<p>
-				I write longer pieces in{' '}
-				<a class="link" href="/posts/">
-					posts
-				</a>
-				, capture quick learnings in{' '}
-				<a class="link" href="/notes/">
-					today I learned
-				</a>
-				, and keep a running list of my gear and tools on the{' '}
-				<a class="link" href="/uses/">
-					uses
-				</a>{' '}
-				page.
-			</p>
+			<Body />
 		</Intro>
 	</header>
 	<section>
 		<h2>Posts</h2>
-		<PostList
-			rows={posts.map(({ data, id }) => ({
-				aside: data.date,
-				href: `/posts/${id}/`,
-				title: data.title,
-			}))}
-		/>
+		<PostList rows={posts.map(postRow)} />
 	</section>
 </Base>
 

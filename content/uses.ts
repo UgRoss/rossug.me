@@ -1,28 +1,42 @@
+import type { ImageMetadata } from 'astro';
+
 import desk from './images/desk.jpg';
 import keyboard from './images/keyboard.jpg';
 import shelf from './images/shelf.jpg';
 
-export const photos = [
+// Leave `credit` out for your own photos.
+export const photos: {
+	alt: string;
+	caption: string;
+	credit?: { name: string; url: string };
+	src: ImageMetadata;
+}[] = [
 	{
 		alt: 'Desk with a monitor showing code, a speaker, headphones, a mug, notebooks and a mechanical keyboard',
-		by: 'Kevin Canlas',
 		caption: 'The whole desk',
+		credit: {
+			name: 'Kevin Canlas',
+			url: 'https://unsplash.com/photos/a-computer-desk-with-a-keyboard-mouse-and-monitor-ia7-T2bjDb4',
+		},
 		src: desk,
-		url: 'https://unsplash.com/photos/a-computer-desk-with-a-keyboard-mouse-and-monitor-ia7-T2bjDb4',
 	},
 	{
 		alt: 'Grey compact mechanical keyboard with one orange key, next to a mouse on a black desk mat',
-		by: 'Amjith S',
 		caption: 'Keyboard and mouse',
+		credit: {
+			name: 'Amjith S',
+			url: 'https://unsplash.com/photos/a-computer-keyboard-and-mouse-on-a-desk-8PHIJoVF5m4',
+		},
 		src: keyboard,
-		url: 'https://unsplash.com/photos/a-computer-keyboard-and-mouse-on-a-desk-8PHIJoVF5m4',
 	},
 	{
 		alt: 'Wooden shelves with cameras, lenses, boxes of slides and plants',
-		by: 'Annie Spratt',
 		caption: 'Back shelf',
+		credit: {
+			name: 'Annie Spratt',
+			url: 'https://unsplash.com/photos/a-shelf-with-objects-on-it-segRI_HpkC4',
+		},
 		src: shelf,
-		url: 'https://unsplash.com/photos/a-shelf-with-objects-on-it-segRI_HpkC4',
 	},
 ];
 

@@ -15,6 +15,9 @@
 	--green: light-dark(oklch(45% 0.11 150deg), oklch(76% 0.12 150deg));
 	--mark: #f2c14e;
 
+	/* Behind a highlighted row and inline code. */
+	--tint: color-mix(in oklch, var(--fg), transparent 93%);
+
 	/* Same in both themes: text on --mark, and the collage. */
 	--markFg: #1f2328;
 	--print: #fff;
@@ -37,6 +40,9 @@
 	--space-7: 28px;
 	--space-11: 44px;
 	--space-14: 56px;
+
+	/* The one breakpoint is 520px. Media queries cannot read a variable, so it
+	   is written out in each. src/config.ts repeats the widths for images. */
 	--page-width: 780px;
 	--measure: 64ch;
 	--measure-lede: 33rem;

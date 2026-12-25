@@ -12,7 +12,10 @@ export default defineConfig({
 	],
 	reporter: process.env.CI ? 'github' : 'list',
 	testDir: 'tests',
-	use: { baseURL: `http://localhost:${port.toString()}` },
+	use: {
+		baseURL: `http://localhost:${port.toString()}`,
+		trace: process.env.CI ? 'retain-on-failure' : 'off',
+	},
 	webServer: {
 		// --ignore-lock keeps the server in the foreground when a coding agent runs it.
 		command: `astro build --config tests/astro.config.ts && astro preview --config tests/astro.config.ts --ignore-lock --port ${port.toString()}`,

@@ -1,19 +1,43 @@
 import { describe, expect, it } from 'vitest';
 
-import { matches, readFilter, writeFilter } from '../notes-filter';
+import { findNotes, readFilter, writeFilter } from '../notes-filter';
 
-describe('matches', () => {
-	const note = { tag: 'css', title: 'Safari supports :has() everywhere' };
+describe('findNotes', () => {
+	const notes = [
+		{ tag: 'git', title: 'Interactive rebase cheat sheet' },
+		{ tag: 'cli', title: 'Using fzf for fuzzy history search' },
+		{ tag: 'css', title: 'Safari supports :has() everywhere' },
+		{ tag: 'git', title: 'Undoing a bad merge' },
+	];
+	const titles = (query: string, tag: null | string = null) =>
+		findNotes(notes, { query, tag }).map(({ title }) => title.split(' ')[0]);
 
 	it.each([
-		[{ query: '', tag: null }, true],
-		[{ query: '  HAS ', tag: null }, true],
-		[{ query: 'has', tag: 'css' }, true],
-		[{ query: 'css', tag: null }, true],
-		[{ query: '', tag: 'git' }, false],
-		[{ query: 'grid', tag: 'css' }, false],
-	])('%o is %s', (filter, expected) => {
-		expect(matches(note, filter)).toBe(expected);
+		['', null, ['Interactive', 'Using', 'Safari', 'Undoing']],
+		['  HAS ', null, ['Safari']],
+		['has', 'css', ['Safari']],
+		['has', 'git', []],
+		['git', null, ['Interactive', 'Undoing']],
+		// Every word has to match, in any order, in the title or the tag.
+		['git rebase', null, ['Interactive']],
+		['rebase git', null, ['Interactive']],
+		['fuzzy fzf', null, ['Using']],
+		['git fzf', null, []],
+		// No fuzzy matches on scattered letters.
+		['iac', null, []],
+	])('%j with tag %s finds %j', (query, tag, expected) => {
+		expect(titles(query, tag)).toEqual(expected);
+	});
+
+	it('puts the best match first', () => {
+		const ranked = findNotes(
+			[
+				{ tag: 'cli', title: 'Regitting' },
+				{ tag: 'cli', title: 'git switch' },
+			],
+			{ query: 'git', tag: null },
+		);
+		expect(ranked[0]?.title).toBe('git switch');
 	});
 });
 

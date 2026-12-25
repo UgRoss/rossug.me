@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { draftsVisible, publish } from './publishing';
 
 // Cloudflare sets WORKERS_CI_BRANCH in its builds.
-const showDrafts = draftsVisible(
+export const showDrafts = draftsVisible(
 	import.meta.env.DEV,
 	process.env.WORKERS_CI_BRANCH,
 );

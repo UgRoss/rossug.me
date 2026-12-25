@@ -4,7 +4,7 @@ test('the gallery steps through the photos and stops at the ends', async ({
 	page,
 }) => {
 	await page.goto('/uses/');
-	const gallery = page.getByRole('region', { name: 'Photos of my setup' });
+	const gallery = page.getByRole('region', { name: 'Photos of my desk' });
 	const previous = gallery.getByRole('button', { name: 'Previous photo' });
 	const next = gallery.getByRole('button', { name: 'Next photo' });
 	const count = await gallery.locator('figure').count();
@@ -23,4 +23,29 @@ test('the gallery steps through the photos and stops at the ends', async ({
 	await expect(gallery.locator('.caption')).toHaveText(
 		(await last.getAttribute('data-caption')) ?? '',
 	);
+});
+
+test('quick clicks are not lost', async ({ page }) => {
+	await page.goto('/uses/');
+	const next = page.getByRole('button', { name: 'Next photo' });
+	const count = await page.locator('.gallery figure').count();
+	await next.evaluate((button, clicks) => {
+		for (let n = 0; n < clicks; n += 1) (button as HTMLElement).click();
+	}, count - 1);
+	await expect(page.locator('.position')).toHaveText(
+		`${count.toString()} / ${count.toString()}`,
+	);
+});
+
+test('every photo is printed', async ({ page }) => {
+	await page.goto('/uses/');
+	await page.emulateMedia({ media: 'print' });
+	const lefts = await page
+		.locator('.gallery figure')
+		.evaluateAll((figures) =>
+			figures.map((figure) => figure.getBoundingClientRect().left),
+		);
+	expect(lefts.length).toBeGreaterThan(1);
+	expect(new Set(lefts).size).toBe(1);
+	await expect(page.locator('.gallery .bar')).toBeHidden();
 });

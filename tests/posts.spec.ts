@@ -36,7 +36,7 @@ test('posts are split into pages of 8', async ({ page }) => {
 	await pager.getByRole('link', { name: 'Next' }).click();
 	await expect(page).toHaveURL('/posts/?page=2');
 	await expect(rows).toHaveCount(2);
-	await expect(page.getByRole('status')).toHaveText('Page 2 of 2');
+	await expect(pager.getByText('2 / 2')).toBeVisible();
 	await pager.getByRole('link', { name: 'Prev' }).click();
 	await expect(page).toHaveURL('/posts/');
 });
@@ -119,6 +119,51 @@ test('one highlight follows keyboard focus and leaves with it', async ({
 		.toBe(top);
 	await page.getByRole('link', { name: 'Colophon' }).focus();
 	await expect(list).not.toHaveClass(/is-on/);
+});
+
+test('a wide table scrolls by keyboard, not the page', async ({ page }) => {
+	await page.setViewportSize({ height: 640, width: 320 });
+	await page.goto(post);
+	const table = page.getByRole('group', { name: 'Table' });
+	await expect(table).toHaveAttribute('tabindex', '0');
+	const { clientWidth, scrollWidth } = await table.evaluate((box) => ({
+		clientWidth: box.clientWidth,
+		scrollWidth: box.scrollWidth,
+	}));
+	expect(scrollWidth).toBeGreaterThan(clientWidth);
+});
+
+test('headings link to themselves', async ({ page }) => {
+	await page.goto(post);
+	const link = page.getByRole('link', { name: /^Link to “/ }).first();
+	const href = await link.getAttribute('href');
+	expect(href).toMatch(/^#./);
+	await link.focus();
+	await expect(link).toHaveCSS('opacity', '1');
+	await page.keyboard.press('Enter');
+	expect(new URL(page.url()).hash).toBe(href);
+	await expect(page.locator(href ?? '')).toBeInViewport();
+});
+
+test('a post prints in light colours, without the controls', async ({
+	page,
+}) => {
+	await page.goto(post);
+	const color = () =>
+		page
+			.locator('.prose p')
+			.first()
+			.evaluate((text) => getComputedStyle(text).color);
+	await page.emulateMedia({ colorScheme: 'light' });
+	const light = await color();
+	await page.locator('html').evaluate((root) => {
+		root.dataset.theme = 'dark';
+	});
+	expect(await color()).not.toBe(light);
+	await page.emulateMedia({ colorScheme: 'light', media: 'print' });
+	expect(await color()).toBe(light);
+	await expect(page.getByRole('navigation')).toHaveCount(0);
+	await expect(page.locator('.code-block button').first()).toBeHidden();
 });
 
 test('drafts are not published', async ({ page }) => {

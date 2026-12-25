@@ -21,7 +21,7 @@ const { rows, stacked = false, title } = Astro.props;
 		<div>
 			<dt>
 				{labelUrl ? (
-					<a class="link" href={labelUrl}>
+					<a class="link tap" href={labelUrl}>
 						{label}
 					</a>
 				) : (
@@ -30,7 +30,7 @@ const { rows, stacked = false, title } = Astro.props;
 			</dt>
 			<dd>
 				{url ? (
-					<a class="link" href={url}>
+					<a class="link tap" href={url}>
 						{value}
 					</a>
 				) : (
@@ -85,10 +85,6 @@ const { rows, stacked = false, title } = Astro.props;
 		text-align: right;
 	}
 
-	.link {
-		position: relative;
-	}
-
 	.stacked div {
 		flex-direction: column;
 		gap: 2px;
@@ -103,14 +99,6 @@ const { rows, stacked = false, title } = Astro.props;
 	@media (pointer: coarse) {
 		div {
 			padding-block: var(--space-3);
-		}
-
-		.link::after {
-			position: absolute;
-			inset: 50% -6px auto;
-			height: 44px;
-			transform: translateY(-50%);
-			content: '';
 		}
 	}
 </style>

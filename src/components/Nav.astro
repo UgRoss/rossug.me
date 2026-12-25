@@ -19,11 +19,16 @@ const current = (href: string) => {
 
 <nav aria-label="Main">
 	{links.map(({ href, label }) => (
-		<a aria-current={current(href)} href={href}>
+		<a aria-current={current(href)} class="tap" href={href}>
 			{label}
 		</a>
 	))}
-	<button aria-label="Toggle color theme" id="theme-toggle" type="button">
+	<button
+		aria-label="Toggle color theme"
+		class="icon-button"
+		id="theme-toggle"
+		type="button"
+	>
 		<Icon symbol="theme" />
 	</button>
 </nav>
@@ -39,14 +44,14 @@ const current = (href: string) => {
 	nav {
 		display: flex;
 		align-items: center;
-		gap: clamp(14px, 4.4vw, 26px);
+		flex-wrap: wrap;
+		gap: var(--space-2) clamp(14px, 4.4vw, 26px);
 		padding-block: var(--space-7);
 		font-size: var(--text-md);
 		font-weight: 500;
 	}
 
 	a {
-		position: relative;
 		padding: var(--space-1) 0;
 		border-bottom: 1.5px solid transparent;
 		color: var(--fgMuted);
@@ -55,20 +60,6 @@ const current = (href: string) => {
 	a[aria-current] {
 		border-color: var(--fg);
 		color: var(--fg);
-	}
-
-	button {
-		flex: none;
-		width: 36px;
-		height: 36px;
-		display: grid;
-		place-items: center;
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-full);
-		background: var(--bg2);
-		font-size: var(--text-base);
-		cursor: pointer;
 	}
 
 	@media (scripting: none) {
@@ -81,32 +72,12 @@ const current = (href: string) => {
 		a:hover {
 			color: var(--fg);
 		}
-
-		button:hover {
-			background: var(--bg3);
-		}
 	}
 
 	/* High contrast mode paints transparent borders. */
 	@media (forced-colors: active) {
 		a:not([aria-current]) {
 			border-color: Canvas;
-		}
-	}
-
-	/* 44px touch targets without changing the look. */
-	@media (pointer: coarse) {
-		a::after {
-			position: absolute;
-			inset: 50% -6px auto;
-			height: 44px;
-			transform: translateY(-50%);
-			content: '';
-		}
-
-		button {
-			width: 44px;
-			height: 44px;
 		}
 	}
 

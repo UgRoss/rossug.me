@@ -3,8 +3,9 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 
 import { render } from 'astro:content';
 
-import Article from '@/layouts/Article.astro';
+import Entry from '@/layouts/Entry.astro';
 import { getNotes } from '@/utils/collections';
+import { entryLink } from '@/utils/entries';
 import { neighbours } from '@/utils/publishing';
 import { plainTitle } from '@/utils/title';
 
@@ -21,19 +22,19 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { entry, newer, older } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
-
-const link = (to: typeof newer) =>
-	to && { href: `/notes/${to.id}/`, title: to.data.title };
 ---
 
-<Article
+<Entry
+	card={`notes/${entry.id}`}
 	date={data.date}
 	description={data.description ?? plainTitle(data.title)}
-	newer={link(newer)}
-	older={link(older)}
+	draft={data.draft}
+	newer={newer && entryLink(newer)}
+	older={older && entryLink(older)}
 	section={{ href: '/notes/', label: 'Notes' }}
+	tagHref={(tag: string) => `/notes/?tag=${tag}`}
 	tags={[data.tag]}
 	title={data.title}
 >
 	<Content />
-</Article>
+</Entry>

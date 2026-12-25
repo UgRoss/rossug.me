@@ -13,12 +13,11 @@ const { tags, total } = Astro.props;
 			<span aria-hidden="true" class="slash">
 				/
 			</span>
-			<button
-				aria-label="Remove tag filter"
-				class="tag token"
-				hidden
-				type="button"
-			></button>
+			<button class="tag token" hidden type="button">
+				tag:<span class="picked"></span>
+				<span aria-hidden="true">×</span>
+				<span class="sr-only">, remove filter</span>
+			</button>
 			<input
 				aria-label="Search notes"
 				autocomplete="off"
@@ -43,17 +42,13 @@ const { tags, total } = Astro.props;
 		</div>
 	</div>
 	<slot />
-	<p class="empty" hidden>
+	<div class="empty" hidden>
 		no notes match
-	</p>
+		<button class="clear link" type="button">
+			clear search
+		</button>
+	</div>
 </div>
-
-<script>
-	import { initNotesSearch } from '@/scripts/notes-search';
-
-	const root = document.querySelector<HTMLElement>('.notes-search');
-	if (root) initNotesSearch(root);
-</script>
 
 <style>
 	.controls {
@@ -130,6 +125,14 @@ const { tags, total } = Astro.props;
 		text-align: center;
 	}
 
+	.clear {
+		margin-left: var(--space-2);
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: pointer;
+	}
+
 	@media (scripting: none) {
 		.controls {
 			display: none;
@@ -143,6 +146,10 @@ const { tags, total } = Astro.props;
 	}
 
 	@media (pointer: coarse) {
+		.clear {
+			min-height: 44px;
+		}
+
 		.field {
 			min-height: 48px;
 		}

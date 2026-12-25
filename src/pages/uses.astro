@@ -3,6 +3,7 @@ import Gallery from '@/components/Gallery.astro';
 import KeyValue from '@/components/KeyValue.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Prose from '@/components/Prose.astro';
+import { site } from '@/config';
 import Base from '@/layouts/Base.astro';
 
 import { hardware, photos, software } from '../../content/uses';
@@ -10,16 +11,16 @@ import Body from '../../content/uses.mdx';
 ---
 
 <Base
-	description="The hardware and software Ross Ugryniuk uses day to day."
+	description={`The hardware and software ${site.name} uses day to day.`}
 	title="Uses"
 >
 	<PageHeader
-		kicker="uses"
+		kicker="hardware and software"
 		lede='The hardware and software I actually use day to day — updated whenever I convince myself an upgrade is "necessary."'
-		title="Setup"
+		title="Uses"
 	/>
 	<div class="block">
-		<Gallery label="Photos of my setup" photos={photos} />
+		<Gallery label="Photos of my desk" photos={photos} />
 	</div>
 	<div class="block">
 		<KeyValue rows={hardware} title="hardware" />

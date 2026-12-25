@@ -2,6 +2,15 @@
 import Intro from '@/components/Intro.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Base from '@/layouts/Base.astro';
+
+import Body from '../../content/colophon.mdx';
+import { photos } from '../../content/uses';
+
+const credits = photos.flatMap(({ credit }) => (credit ? [credit] : []));
+const separator = (index: number) => {
+	if (index === 0) return '';
+	return index === credits.length - 1 ? ' and ' : ', ';
+};
 ---
 
 <Base
@@ -10,37 +19,18 @@ import Base from '@/layouts/Base.astro';
 >
 	<PageHeader title="Colophon" />
 	<Intro>
-		<p>Set in IBM Plex Sans and IBM Plex Mono.</p>
-		<p>
-			The paper grain and blue accent take their cue from{' '}
-			<a class="link" href="https://zed.dev">
-				Zed
-			</a>
-			. The layout stays deliberately plain.
-		</p>
-		<p>
-			Desk photo by{' '}
-			<a
-				class="link"
-				href="https://unsplash.com/photos/a-computer-desk-with-a-keyboard-mouse-and-monitor-ia7-T2bjDb4"
-			>
-				Kevin Canlas on Unsplash
-			</a>
-			. Keyboard by{' '}
-			<a
-				class="link"
-				href="https://unsplash.com/photos/a-computer-keyboard-and-mouse-on-a-desk-8PHIJoVF5m4"
-			>
-				Amjith S
-			</a>
-			, shelf by{' '}
-			<a
-				class="link"
-				href="https://unsplash.com/photos/a-shelf-with-objects-on-it-segRI_HpkC4"
-			>
-				Annie Spratt
-			</a>
-			.
-		</p>
+		<Body />
+		{credits.length > 0 && (
+			<p>
+				Photos on the Uses page by{' '}
+				{credits.map(({ name, url }, index) => (
+					<>
+						{separator(index)}
+						<a href={url}>{name}</a>
+					</>
+				))}
+				.
+			</p>
+		)}
 	</Intro>
 </Base>

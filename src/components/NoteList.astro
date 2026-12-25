@@ -5,18 +5,25 @@ import Tag from './Tag.astro';
 import Title from './Title.astro';
 
 interface Props {
-	rows: { date: Date; href: string; tag: string; title: string }[];
+	rows: {
+		date: Date;
+		draft: boolean;
+		href: string;
+		tag: string;
+		title: string;
+	}[];
 }
 
 const { rows } = Astro.props;
 ---
 
 <SlideList>
-	{rows.map(({ date, href, tag, title }) => (
+	{rows.map(({ date, draft, href, tag, title }) => (
 		<a data-row data-tag={tag} href={href}>
 			<span class="title">
 				<Title title={title} />
 			</span>
+			{draft && <Tag>draft</Tag>}
 			<Tag>{tag}</Tag>
 			<MonthDate date={date} />
 		</a>
