@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-import { entryDate, tag, text } from './utils/schema';
+import { entryDate, tag, text } from '@/utils/schema';
 
 // The browser tests build with their own content. See tests/astro.config.ts.
 const root = process.env.CONTENT_DIR ?? './content';

@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
 
-import { pageColors } from '../scripts/theme';
+import { pageColors } from '@/scripts/theme';
 
 export const CARD = { height: 630, width: 1200 };
 

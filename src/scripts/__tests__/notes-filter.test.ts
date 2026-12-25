@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { findNotes, readFilter, writeFilter } from '../notes-filter';
+import { findNotes, readFilter, writeFilter } from '@/scripts/notes-filter';
 
 describe('findNotes', () => {
 	const notes = [

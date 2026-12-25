@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { draftsVisible, neighbours, publish } from '../publishing';
+import { draftsVisible, neighbours, publish } from '@/utils/publishing';
 
 const entry = (id: string, date: string, draft = false) => ({
 	data: { date: new Date(date), draft },

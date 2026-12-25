@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 
-import { formatMonth, isoMonth } from '../date';
+import { formatMonth, isoMonth } from '@/utils/date';
 
 // Frontmatter dates are midnight UTC, so west of Greenwich the 1st must not slip a month.
 const firstOfMonth = new Date('2026-08-01');

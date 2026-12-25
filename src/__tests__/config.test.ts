@@ -1,8 +1,8 @@
 import { globSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 
-import { layout } from '../config';
-import { pageColors } from '../scripts/theme';
+import { layout } from '@/config';
+import { pageColors } from '@/scripts/theme';
 
 const css = readFileSync(
 	new URL('../styles/tokens.css', import.meta.url),

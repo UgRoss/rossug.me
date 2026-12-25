@@ -1,8 +1,9 @@
 import rss from '@astrojs/rss';
 
+import { site } from '@/config';
+
 import type { getNotes, getPosts } from './collections';
 
-import { site } from '../config';
 import { entryHref } from './entries';
 import { plainTitle } from './title';
 

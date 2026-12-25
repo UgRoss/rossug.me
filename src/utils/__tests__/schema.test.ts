@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { entryDate, text } from '../schema';
+import { entryDate, text } from '@/utils/schema';
 
 describe('entryDate', () => {
 	it.each([new Date('2026-09-01'), '2026-09-01'])('accepts %s', (value) => {

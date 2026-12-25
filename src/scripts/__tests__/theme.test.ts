@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { effectiveTheme, oppositeTheme } from '../theme';
+import { effectiveTheme, oppositeTheme } from '@/scripts/theme';
 
 describe('effectiveTheme', () => {
 	it.each([

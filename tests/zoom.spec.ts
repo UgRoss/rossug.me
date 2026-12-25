@@ -27,6 +27,26 @@ test('an image in a post opens large and closes again', async ({ page }) => {
 	await expect(dialog(page)).toHaveCount(0);
 });
 
+test('an image opens at its full size before the large file is there', async ({
+	page,
+}) => {
+	await page.goto(post);
+	const href = (await thumbnail(page).getAttribute('href')) ?? '';
+	const held: (() => void)[] = [];
+	await page.route(`**${href}`, async (route) => {
+		await new Promise<void>((resolve) => held.push(resolve));
+		await route.continue();
+	});
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await thumbnail(page).click();
+	const large = dialog(page).getByRole('img');
+	const before = await large.boundingBox();
+	await expect.poll(() => held.length).toBeGreaterThan(0);
+	for (const release of held) release();
+	await expect(large).toHaveAttribute('src', new RegExp(`${href}$`));
+	expect(await large.boundingBox()).toEqual(before);
+});
+
 test('the keyboard opens and closes an image', async ({ page }) => {
 	await page.goto(post);
 	await thumbnail(page).focus();

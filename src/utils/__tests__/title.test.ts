@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 
-import { plainTitle, titleParts } from '../title';
+import { plainTitle, titleParts } from '@/utils/title';
 
 it('splits backticked words into code parts', () => {
 	expect(titleParts('`satisfies` beats `as` here')).toEqual([

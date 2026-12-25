@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { pageOf, readPage, writePage } from '../pagination';
+import { pageOf, readPage, writePage } from '@/scripts/pagination';
 
 describe('pageOf', () => {
 	it.each([

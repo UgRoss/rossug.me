@@ -22,7 +22,7 @@ _Avoid_: Category, topic
 
 **Description**:
 A short summary written separately from the body. It feeds the page's meta
-description and the posts feed.
+description and the feeds.
 _Avoid_: Excerpt
 
 **Intro**:

@@ -23,6 +23,8 @@ export const initImageZoom = (links: Iterable<HTMLAnchorElement>) => {
 		from.style.viewTransitionName = 'zoom';
 		fade(() => {
 			from.style.viewTransitionName = '';
+			// Another click or scroll came first.
+			if (dialog.open === (to === large)) return;
 			to.style.viewTransitionName = 'zoom';
 			if (to === large) dialog.showModal();
 			else dialog.close();
@@ -33,9 +35,11 @@ export const initImageZoom = (links: Iterable<HTMLAnchorElement>) => {
 		small = image;
 		openedAt = window.scrollY;
 		large.alt = image.alt;
-		large.width = Number(link.dataset.width);
-		large.height = Number(link.dataset.height);
-		// Shows what is there already until the sharper one has loaded.
+		// Opens at the size of the large file, and shows the small one, which is
+		// there already, until the large one has loaded.
+		const { height = '1', width = '1' } = link.dataset;
+		large.style.setProperty('--width', width);
+		large.style.setProperty('--height', height);
 		large.src = image.currentSrc;
 		const sharp = new Image();
 		sharp.src = link.href;

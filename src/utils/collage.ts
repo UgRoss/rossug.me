@@ -1,4 +1,4 @@
-import { layout } from '../config';
+import { layout } from '@/config';
 
 export interface Piece {
 	/** Up to 520px wide. */

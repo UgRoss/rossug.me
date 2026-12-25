@@ -30,7 +30,8 @@ read it before adding a dependency.
   and through `src/utils/inline-script.ts`. Everything else is a normal module.
 - Read collections through `src/utils/collections.ts`, which filters drafts,
   never through `getCollection` directly. ESLint enforces this.
-- Content lives in `content/`, not `src/`.
+- Content lives in `content/`, not `src/`. Posts are `.mdx`, so their images can
+  zoom; Notes can be `.md`.
 - Use the words in `CONTEXT.md` in code and content.
 
 ## Styling
