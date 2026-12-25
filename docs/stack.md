@@ -29,8 +29,12 @@ layout that uses it adds the hash to the security policy, because Astro does not
 hash `is:inline` scripts itself.
 
 Changes of page and theme fade with the browser's own view transitions
-(`global.css`, `theme-fade.ts`), and the Collage's pieces arrive one by one once
+(`global.css`, `fade.ts`), and the Collage's pieces arrive one by one once
 their images are there. None of it runs for visitors who ask for less motion.
+Images in Posts are links to a large version, which `image-zoom.ts` opens in the
+browser's own `<dialog>`. `medium-zoom` does the same without keyboard support,
+and adds a stylesheet that the security policy blocks.
+
 Astro's `<ClientRouter />` does not work with the security policy.
 
 ## Quality

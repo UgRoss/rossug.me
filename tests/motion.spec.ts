@@ -37,9 +37,9 @@ test('themes fade into each other, without moving the page', async ({
 	await page.goto('/posts/');
 	const html = page.locator('html');
 	await page.getByRole('button', { name: /^Switch to/ }).click();
-	await expect(html).toHaveAttribute('data-ran', /theme-in/);
+	await expect(html).toHaveAttribute('data-ran', /fade-in/);
 	await expect(html).not.toHaveAttribute('data-ran', /page-in/);
-	await expect(html).not.toHaveAttribute('data-theme-fade');
+	await expect(html).not.toHaveAttribute('data-fade');
 });
 
 test('two quick clicks on the toggle end where they began', async ({
@@ -53,7 +53,7 @@ test('two quick clicks on the toggle end where they began', async ({
 	});
 	const html = page.locator('html');
 	await expect(html).toHaveAttribute('data-theme', 'light');
-	await expect(html).not.toHaveAttribute('data-theme-fade');
+	await expect(html).not.toHaveAttribute('data-fade');
 });
 
 test('the collage waits for its photos, then every piece appears', async ({

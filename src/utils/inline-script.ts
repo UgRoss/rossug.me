@@ -2,6 +2,10 @@ import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
+/** What a content security policy knows a piece of inline code by. */
+export const cspHash = (code: string) =>
+	`sha256-${createHash('sha256').update(code).digest('base64')}` as const;
+
 const bundle = async (name: string) => {
 	const { outputFiles } = await build({
 		bundle: true,
@@ -12,8 +16,7 @@ const bundle = async (name: string) => {
 		write: false,
 	});
 	const code = (outputFiles[0]?.text ?? '').trim();
-	const digest = createHash('sha256').update(code).digest('base64');
-	return { code, hash: `sha256-${digest}` as const };
+	return { code, hash: cspHash(code) };
 };
 
 const bundles = new Map<string, ReturnType<typeof bundle>>();

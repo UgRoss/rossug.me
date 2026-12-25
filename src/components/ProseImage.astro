@@ -1,7 +1,7 @@
 ---
 import type { ImageMetadata } from 'astro';
 
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 
 import { layout } from '@/config';
 
@@ -11,11 +11,31 @@ interface Props {
 }
 
 const { alt, src } = Astro.props;
+
+// Sharp enough for a large screen, without sending a camera's original.
+const width = Math.min(src.width, 2400);
+const height = Math.round((src.height * width) / src.width);
+const large = await getImage({ layout: 'none', src, width });
 ---
 
-{/* The text column is 64ch wide, about 650px. */}
-<Image
-	alt={alt}
-	sizes={`(width >= ${layout.content.toString()}px) ${layout.prose.toString()}px, calc(100vw - 40px)`}
-	src={src}
-/>
+{/* A plain link to the large image, which the script opens in a dialog. */}
+<a
+	aria-label={`Enlarge image: ${alt}`}
+	class="zoom"
+	data-height={height}
+	data-width={width}
+	href={large.src}
+>
+	{/* The text column is 64ch wide, about 650px. */}
+	<Image
+		alt={alt}
+		sizes={`(width >= ${layout.content.toString()}px) ${layout.prose.toString()}px, calc(100vw - 40px)`}
+		src={src}
+	/>
+</a>
+
+<script>
+	import { initImageZoom } from '@/scripts/image-zoom';
+
+	initImageZoom(document.querySelectorAll<HTMLAnchorElement>('a.zoom'));
+</script>

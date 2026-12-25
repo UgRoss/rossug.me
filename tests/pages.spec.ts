@@ -89,6 +89,12 @@ test('no page scrolls sideways at 320px', async ({ page }) => {
 	}
 });
 
+test('every page keeps the space of the scrollbar', async ({ page }) => {
+	// Test browsers hide their scrollbars, so the shift itself cannot be seen.
+	await page.goto('/posts/');
+	await expect(page.locator('html')).toHaveCSS('overflow-y', 'scroll');
+});
+
 test('the menu wraps when the text is large', async ({ page }) => {
 	await page.setViewportSize({ height: 800, width: 390 });
 	await page.goto('/');

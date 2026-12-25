@@ -1,15 +1,9 @@
 @import url('./tokens.css');
 @import url('./print.css');
 
-@media (prefers-reduced-motion: no-preference) {
-	@view-transition {
-		navigation: auto;
-	}
-}
-
-/* A change of page: the old one fades, then the new one fades in and settles.
-   The menu is on every page, so it stays where it is. A name used twice, as by
-   the footer's nav, would cancel the whole effect. */
+/* A change of page, which Base.astro switches on: the old one fades, then the
+   new one fades in and settles. The menu is on every page, so it stays where it is.
+   A name used twice, as by the footer's nav, would cancel the whole effect. */
 nav[aria-label='Main'] {
 	view-transition-name: nav;
 }
@@ -45,24 +39,32 @@ nav[aria-label='Main'] {
 	}
 }
 
-/* A change of theme: the new colours fade in over the old ones, in place. */
-[data-theme-fade] nav[aria-label='Main'] {
+/* A change within the page, such as of theme: the new look fades in over the old
+   one, in place. */
+[data-fade] nav[aria-label='Main'] {
 	view-transition-name: none;
 }
 
-[data-theme-fade]::view-transition-old(root) {
+[data-fade]::view-transition-old(root) {
 	animation: none;
 }
 
-[data-theme-fade]::view-transition-new(root) {
-	animation: theme-in 0.35s ease both;
+[data-fade]::view-transition-new(root) {
+	animation: fade-in 0.35s ease both;
 	mix-blend-mode: normal;
 }
 
-@keyframes theme-in {
+@keyframes fade-in {
 	from {
 		opacity: 0;
 	}
+}
+
+/* Short pages show the scrollbar's track too, or the centred page would jump
+   sideways between short and long ones. `scrollbar-gutter` would leave a strip
+   without the paper grain instead. */
+html {
+	overflow-y: scroll;
 }
 
 body {

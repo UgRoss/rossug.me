@@ -10,7 +10,7 @@ import { site } from '@/config';
 import { pageColors } from '@/scripts/theme';
 import { CARD } from '@/utils/card';
 import { showDrafts } from '@/utils/collections';
-import { inlineScript } from '@/utils/inline-script';
+import { cspHash, inlineScript } from '@/utils/inline-script';
 
 interface Props {
 	/** A link preview card from src/pages/og, for pages without an image. */
@@ -44,6 +44,12 @@ const preview = image
 
 const themeScript = await inlineScript('theme');
 Astro.csp?.insertScriptHash(themeScript.hash);
+
+// Lets the browser fade between pages; global.css says how. In a stylesheet it
+// often comes too late: the browser decides before that file has loaded.
+const pageFade =
+	'@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}';
+Astro.csp?.insertStyleHash(cspHash(pageFade));
 ---
 
 <!doctype html>
@@ -104,6 +110,7 @@ Astro.csp?.insertScriptHash(themeScript.hash);
 				name="theme-color"
 			/>
 		))}
+		<Fragment set:html={`<style>${pageFade}</style>`} />
 		{/* Applies a stored theme before the page is drawn. */}
 		<script is:inline set:html={themeScript.code} />
 	</head>
