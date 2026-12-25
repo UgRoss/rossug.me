@@ -47,8 +47,8 @@ const {
 } = Astro.props;
 
 const more = [
-	...(newer ? [{ ...newer, aside: 'Newer' }] : []),
-	...(older ? [{ ...older, aside: 'Older' }] : []),
+	...(newer ? [{ ...newer, aside: 'Prev' }] : []),
+	...(older ? [{ ...older, aside: 'Next' }] : []),
 ];
 ---
 

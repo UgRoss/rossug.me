@@ -50,16 +50,14 @@ test('a post shows all its tags', async ({ page }) => {
 	]);
 });
 
-test('newer and older links lead to the neighbouring posts', async ({
-	page,
-}) => {
+test('prev and next links lead to the neighbouring posts', async ({ page }) => {
 	await page.goto('/posts/nested/middle/');
 	const more = page.getByRole('navigation', { name: 'More posts' });
-	await expect(more.getByRole('link', { name: /Newer$/ })).toHaveAttribute(
+	await expect(more.getByRole('link', { name: /Prev$/ })).toHaveAttribute(
 		'href',
 		'/posts/newest/',
 	);
-	await expect(more.getByRole('link', { name: /Older$/ })).toHaveAttribute(
+	await expect(more.getByRole('link', { name: /Next$/ })).toHaveAttribute(
 		'href',
 		'/posts/oldest/',
 	);

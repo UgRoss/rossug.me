@@ -6,6 +6,7 @@ import Prose from '@/components/Prose.astro';
 import { site } from '@/config';
 import Base from '@/layouts/Base.astro';
 
+import stamp from '../../content/images/stamps/keyboard.webp';
 import { hardware, photos, software } from '../../content/uses';
 import Body from '../../content/uses.mdx';
 ---
@@ -15,16 +16,17 @@ import Body from '../../content/uses.mdx';
 	title="Uses"
 >
 	<PageHeader
-		kicker="hardware and software"
+		kicker="uses"
 		lede='The hardware and software I actually use day to day — updated whenever I convince myself an upgrade is "necessary."'
-		title="Uses"
+		stamp={stamp}
+		title="Setup"
 	/>
 	<div class="block">
-		<Gallery label="Photos of my desk" photos={photos} />
+		<Gallery label="Photos of my setup" photos={photos} />
 	</div>
 	<div class="block">
-		<KeyValue rows={hardware} title="hardware" />
-		<KeyValue rows={software} title="software" />
+		<KeyValue rows={hardware} title="Hardware" />
+		<KeyValue rows={software} title="Software" />
 	</div>
 	<div class="block last">
 		<Prose>

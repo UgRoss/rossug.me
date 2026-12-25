@@ -8,6 +8,9 @@ export interface Piece {
 	wide: Spot;
 }
 
+/** Width of the collage on wide screens, in % of the page column. */
+export const collageWidth = 84;
+
 /** Top left corner and width, in % of the collage. */
 interface Spot {
 	width: number;
@@ -33,9 +36,10 @@ export const pieceStyle = (
 
 /** Image props that match the size a piece is shown at. */
 export const pieceImage = ({ phone, wide }: Piece) => {
-	const width = Math.round((layout.content * wide.width) / 100);
+	const share = (collageWidth * wide.width) / 100;
+	const width = Math.round((layout.content * share) / 100);
 	return {
-		sizes: `(width >= ${layout.page.toString()}px) ${width.toString()}px, (width > ${layout.phone.toString()}px) ${wide.width.toString()}vw, ${phone.width.toString()}vw`,
+		sizes: `(width >= ${layout.page.toString()}px) ${width.toString()}px, (width > ${layout.phone.toString()}px) ${Math.round(share).toString()}vw, ${phone.width.toString()}vw`,
 		widths: [1, 1.5, 2].map((density) => Math.round(width * density)),
 	};
 };

@@ -44,6 +44,24 @@ for (const width of [320, 390, 600, 1280]) {
 	});
 }
 
+test('the collage leaves room beside it, except on phones', async ({
+	page,
+}) => {
+	const share = () =>
+		page
+			.locator('.collage')
+			.evaluate(
+				(collage) =>
+					collage.clientWidth /
+					(collage.parentElement?.querySelector('h1')?.clientWidth ?? 0),
+			);
+	await page.goto('/');
+	await page.setViewportSize({ height: 900, width: 1280 });
+	expect(await share()).toBeCloseTo(0.84, 2);
+	await page.setViewportSize({ height: 900, width: 390 });
+	expect(await share()).toBeCloseTo(1, 2);
+});
+
 test('nothing in the collage covers a caption', async ({ page }) => {
 	// Everything in its place from the start.
 	await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -35,13 +35,14 @@ and a torn note.
 _Avoid_: Photo cards, hero
 
 **Stamp**:
-A small engraved postage stamp in the Collage that stands for one hobby. Purely
-decorative.
+A small engraved postage stamp that stands for one hobby. The Collage has all of
+them and the Uses page has the keyboard. Purely decorative.
 _Avoid_: Sticker
 
 **Uses**:
-The page listing hardware, software and how they are set up.
-_Avoid_: Setup, gear
+The page listing hardware, software and how they are set up. Its heading reads
+"Setup"; everywhere else it is Uses.
+_Avoid_: Gear
 
 **Colophon**:
 The page crediting the typefaces, photos and influences behind the site.

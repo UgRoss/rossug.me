@@ -1,15 +1,31 @@
 ---
+import type { ImageMetadata } from 'astro';
+
+import { Image } from 'astro:assets';
+
 interface Props {
 	/** Shown above the title, written like a code comment. */
 	kicker?: string;
 	lede?: string;
+	/** Decoration at the top right, so it gets no alt text. */
+	stamp?: ImageMetadata;
 	title: string;
 }
 
-const { kicker, lede, title } = Astro.props;
+const { kicker, lede, stamp, title } = Astro.props;
 ---
 
 <header>
+	{stamp && (
+		<Image
+			alt=""
+			class="stamp"
+			loading="eager"
+			sizes="140px"
+			src={stamp}
+			widths={[140, 210, 280]}
+		/>
+	)}
 	{kicker && <div class="kicker">{`// ${kicker}`}</div>}
 	<h1 class="page-title">{title}</h1>
 	{lede && <p>{lede}</p>}
@@ -17,7 +33,17 @@ const { kicker, lede, title } = Astro.props;
 
 <style>
 	header {
+		display: flow-root;
 		padding-block: var(--space-11) var(--space-2);
+	}
+
+	.stamp {
+		float: right;
+		width: clamp(88px, 20%, 140px);
+		height: auto;
+		margin-left: var(--space-5);
+		filter: drop-shadow(0 2px 3px rgb(0 0 0 / 24%));
+		rotate: 5deg;
 	}
 
 	.kicker {

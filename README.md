@@ -45,7 +45,14 @@ starts with `_` is ignored.
 Drafts show in `pnpm dev` and in Cloudflare's branch previews.
 
 The home page's text is `content/intro.mdx`, its photos and greetings are in
-`content/home.ts`, and the Uses page is `content/uses.ts`.
+`content/home.ts`. The Uses page has its photos and lists in `content/uses.ts`
+and the text below them in `content/uses.mdx`.
+
+## Design
+
+`design: 8`, the last entry of the design system's changelog that the site
+follows. Built differently on purpose: the pager shows a page count, and tables
+have borders.
 
 ## More
 

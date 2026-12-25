@@ -4,7 +4,7 @@ test('the gallery steps through the photos and stops at the ends', async ({
 	page,
 }) => {
 	await page.goto('/uses/');
-	const gallery = page.getByRole('region', { name: 'Photos of my desk' });
+	const gallery = page.getByRole('region', { name: 'Photos of my setup' });
 	const previous = gallery.getByRole('button', { name: 'Previous photo' });
 	const next = gallery.getByRole('button', { name: 'Next photo' });
 	const count = await gallery.locator('figure').count();
@@ -48,4 +48,16 @@ test('every photo is printed', async ({ page }) => {
 	expect(lefts.length).toBeGreaterThan(1);
 	expect(new Set(lefts).size).toBe(1);
 	await expect(page.locator('.gallery .bar')).toBeHidden();
+});
+
+test('the header has a stamp that screen readers skip', async ({ page }) => {
+	await page.goto('/uses/');
+	const stamp = page.locator('header img');
+	await expect(stamp).toBeInViewport();
+	await expect(stamp).toHaveAttribute('alt', '');
+	// Beside the title, not above it.
+	const title = await page.getByRole('heading', { level: 1 }).boundingBox();
+	const image = await stamp.boundingBox();
+	expect(image?.y).toBeLessThan(title?.y ?? 0);
+	expect(image?.x).toBeGreaterThan(title?.x ?? 0);
 });

@@ -26,8 +26,8 @@ describe('pieceStyle()', () => {
 describe('pieceImage()', () => {
 	it('sizes the image from the share of the collage it takes up', () => {
 		expect(pieceImage(piece)).toEqual({
-			sizes: '(width >= 780px) 364px, (width > 520px) 52vw, 57vw',
-			widths: [364, 546, 728],
+			sizes: '(width >= 780px) 306px, (width > 520px) 44vw, 57vw',
+			widths: [306, 459, 612],
 		});
 	});
 });
