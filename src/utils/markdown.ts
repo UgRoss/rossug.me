@@ -57,7 +57,30 @@ const headingLinks: HastPlugin = {
 	name: 'heading-links',
 };
 
+/** Tells ProseImage which images are links already, since links cannot nest. */
+const linkedImages: HastPlugin = {
+	element: {
+		filter: ['img'],
+		visit(node, context) {
+			let parent: ReturnType<typeof context.parent> = context.parent(node);
+			while (parent) {
+				if (parent.type === 'element' && parent.tagName === 'a') {
+					context.setProperty(node, 'data-linked', 'true');
+					return;
+				}
+				parent = context.parent(parent);
+			}
+		},
+	},
+	name: 'linked-images',
+};
+
 export const markdownProcessor = satteri({
 	// Astro adds the ids last, so headingLinks asks for them earlier.
-	hastPlugins: [scrollableTables, satteriHeadingIdsPlugin(), headingLinks],
+	hastPlugins: [
+		scrollableTables,
+		satteriHeadingIdsPlugin(),
+		headingLinks,
+		linkedImages,
+	],
 });

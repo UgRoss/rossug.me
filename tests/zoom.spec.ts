@@ -54,6 +54,15 @@ test('an open image has no accessibility violations', async ({ page }) => {
 	expect(violations).toEqual([]);
 });
 
+test('an image that is a link already keeps its own link', async ({ page }) => {
+	await page.goto('/posts/oldest/');
+	const link = page.locator('.prose a[href="https://example.com/"]');
+	await expect(
+		link.getByRole('img', { name: 'Linked swatches' }),
+	).toBeVisible();
+	await expect(page.locator('a.zoom')).toHaveCount(0);
+});
+
 test.describe('without JavaScript', () => {
 	test.use({ javaScriptEnabled: false });
 

@@ -7,10 +7,15 @@ import { layout } from '@/config';
 
 interface Props {
 	alt: string;
+	/** Set by the linked-images plugin in src/utils/markdown.ts. */
+	'data-linked'?: string;
 	src: ImageMetadata;
 }
 
-const { alt, src } = Astro.props;
+const { alt, 'data-linked': linked, src } = Astro.props;
+
+// The text column is 64ch wide, about 650px.
+const sizes = `(width >= ${layout.content.toString()}px) ${layout.prose.toString()}px, calc(100vw - 40px)`;
 
 // Sharp enough for a large screen, without sending a camera's original.
 const width = Math.min(src.width, 2400);
@@ -18,21 +23,20 @@ const height = Math.round((src.height * width) / src.width);
 const large = await getImage({ layout: 'none', src, width });
 ---
 
-{/* A plain link to the large image, which the script opens in a dialog. */}
-<a
-	aria-label={`Enlarge image: ${alt}`}
-	class="zoom"
-	data-height={height}
-	data-width={width}
-	href={large.src}
->
-	{/* The text column is 64ch wide, about 650px. */}
-	<Image
-		alt={alt}
-		sizes={`(width >= ${layout.content.toString()}px) ${layout.prose.toString()}px, calc(100vw - 40px)`}
-		src={src}
-	/>
-</a>
+{linked ? (
+	<Image alt={alt} sizes={sizes} src={src} />
+) : (
+	/* A plain link to the large image, which the script opens in a dialog. */
+	<a
+		aria-label={alt ? `Enlarge image: ${alt}` : 'Enlarge image'}
+		class="zoom"
+		data-height={height}
+		data-width={width}
+		href={large.src}
+	>
+		<Image alt={alt} sizes={sizes} src={src} />
+	</a>
+)}
 
 <script>
 	import { initImageZoom } from '@/scripts/image-zoom';
