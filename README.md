@@ -28,6 +28,25 @@ pnpm dev        # http://localhost:4321
 The browser tests need two browsers once:
 `pnpm exec playwright install chromium webkit`.
 
+## Writing
+
+Content lives in `content/`. The file name becomes the address, and a name that
+starts with `_` is ignored.
+
+| Field         | Posts (`posts/*.mdx`)              | Notes (`notes/*.md` or `.mdx`) |
+| ------------- | ---------------------------------- | ------------------------------ |
+| `title`       | Required                           | Required                       |
+| `date`        | Required, `YYYY-MM-DD`             | Required, `YYYY-MM-DD`         |
+| `description` | Required                           | Optional                       |
+| `tags`, `tag` | `tags`: an optional list           | `tag`: exactly one             |
+| `image`       | Optional, for link previews        | Not used                       |
+| `draft`       | `true` hides it from the live site | The same                       |
+
+Drafts show in `pnpm dev` and in Cloudflare's branch previews.
+
+The home page's text is `content/intro.mdx`, its photos and greetings are in
+`content/home.ts`, and the Uses page is `content/uses.ts`.
+
 ## More
 
 - [CONTEXT.md](CONTEXT.md): vocabulary
