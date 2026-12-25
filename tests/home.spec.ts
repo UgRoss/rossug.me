@@ -45,6 +45,8 @@ for (const width of [320, 390, 600, 1280]) {
 }
 
 test('nothing in the collage covers a caption', async ({ page }) => {
+	// Everything in its place from the start.
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/');
 	const covered = await page.locator('.collage').evaluate((collage) => {
 		for (const stamp of collage.querySelectorAll<HTMLElement>('.stamp')) {

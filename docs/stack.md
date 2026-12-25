@@ -23,12 +23,14 @@ Exact versions are in `package.json`.
 
 The theme, the Notes search and the page numbers depend on the address or on
 stored choices. As ordinary modules they would run after the first paint, and
-the lists would jump. `src/scripts/inline/` holds those three entry points.
-`src/utils/inline-script.ts` bundles each one with esbuild, and the page or
+the lists would jump. `src/scripts/inline/` holds those entry
+points, and the one that times the Collage. `src/utils/inline-script.ts` bundles each one with esbuild, and the page or
 layout that uses it adds the hash to the security policy, because Astro does not
 hash `is:inline` scripts itself.
 
-Fades between pages are the browser's own (`@view-transition` in `global.css`).
+Changes of page and theme fade with the browser's own view transitions
+(`global.css`, `theme-fade.ts`), and the Collage's pieces arrive one by one once
+their images are there. None of it runs for visitors who ask for less motion.
 Astro's `<ClientRouter />` does not work with the security policy.
 
 ## Quality

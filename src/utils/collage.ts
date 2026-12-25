@@ -16,7 +16,12 @@ interface Spot {
 }
 
 /** Custom properties that Collage.astro places a piece with. */
-export const pieceStyle = ({ phone, turn, wide }: Piece) => ({
+export const pieceStyle = (
+	{ phone, turn, wide }: Piece,
+	/** When it appears, counted from 0. */
+	order: number,
+) => ({
+	'--order': order.toString(),
 	'--phone-w': `${phone.width.toString()}%`,
 	'--phone-x': `${phone.x.toString()}%`,
 	'--phone-y': `${phone.y.toString()}%`,

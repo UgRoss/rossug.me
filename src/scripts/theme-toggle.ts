@@ -1,5 +1,6 @@
 import { applyStoredTheme, applyTheme } from './apply-theme';
 import { effectiveTheme, oppositeTheme, THEME_STORAGE_KEY } from './theme';
+import { fadeTheme } from './theme-fade';
 
 export const initThemeToggle = (button: HTMLElement) => {
 	const root = document.documentElement;
@@ -15,7 +16,7 @@ export const initThemeToggle = (button: HTMLElement) => {
 		updateLabel();
 	};
 
-	button.addEventListener('click', () => {
+	const toggle = () => {
 		const theme = next();
 		applyTheme(theme);
 		try {
@@ -24,6 +25,10 @@ export const initThemeToggle = (button: HTMLElement) => {
 			// Storage can be blocked; the choice then lasts for this page view.
 		}
 		updateLabel();
+	};
+
+	button.addEventListener('click', () => {
+		fadeTheme(toggle);
 	});
 
 	// The theme can change while this page is not looking: in another tab, or on

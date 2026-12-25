@@ -9,8 +9,9 @@ const piece = {
 };
 
 describe('pieceStyle()', () => {
-	it('gives both positions as custom properties', () => {
-		expect(pieceStyle(piece)).toEqual({
+	it('gives both positions and the order as custom properties', () => {
+		expect(pieceStyle(piece, 2)).toEqual({
+			'--order': '2',
 			'--phone-w': '57%',
 			'--phone-x': '1%',
 			'--phone-y': '3%',

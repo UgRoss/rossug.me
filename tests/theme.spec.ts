@@ -44,7 +44,7 @@ test('the browser bar follows the theme', async ({ page }) => {
 	const [light, dark] = await bars();
 	expect(light).not.toBe(dark);
 	await page.getByRole('button', { name: 'Switch to dark theme' }).click();
-	expect(await bars()).toEqual([dark, dark]);
+	await expect.poll(bars).toEqual([dark, dark]);
 	await page.reload();
 	expect(await bars()).toEqual([dark, dark]);
 });

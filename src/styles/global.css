@@ -7,9 +7,62 @@
 	}
 }
 
-::view-transition-old(root),
+/* A change of page: the old one fades, then the new one fades in and settles.
+   The menu is on every page, so it stays where it is. A name used twice, as by
+   the footer's nav, would cancel the whole effect. */
+nav[aria-label='Main'] {
+	view-transition-name: nav;
+}
+
+::view-transition {
+	background: var(--bg);
+}
+
+::view-transition-old(root) {
+	animation: page-out 0.2s ease-in both;
+}
+
 ::view-transition-new(root) {
-	animation-duration: 0.15s;
+	animation: page-in 0.5s 0.12s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+::view-transition-group(nav),
+::view-transition-old(nav),
+::view-transition-new(nav) {
+	animation-duration: 0.3s;
+}
+
+@keyframes page-out {
+	to {
+		opacity: 0;
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		translate: 0 14px;
+	}
+}
+
+/* A change of theme: the new colours fade in over the old ones, in place. */
+[data-theme-fade] nav[aria-label='Main'] {
+	view-transition-name: none;
+}
+
+[data-theme-fade]::view-transition-old(root) {
+	animation: none;
+}
+
+[data-theme-fade]::view-transition-new(root) {
+	animation: theme-in 0.35s ease both;
+	mix-blend-mode: normal;
+}
+
+@keyframes theme-in {
+	from {
+		opacity: 0;
+	}
 }
 
 body {

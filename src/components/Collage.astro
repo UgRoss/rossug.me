@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 
 import { type Piece, pieceImage, pieceStyle } from '@/utils/collage';
+import { inlineScript } from '@/utils/inline-script';
 
 // Pieces paint in the order they are given: photos, note, stamps.
 interface Props {
@@ -19,17 +20,24 @@ interface Props {
 }
 
 const { note, photos, stamps } = Astro.props;
+
+const script = await inlineScript('collage');
+Astro.csp?.insertScriptHash(script.hash);
 ---
 
 <div class="collage">
-	{photos.map((photo) => (
-		<figure class="piece" style={pieceStyle(photo)}>
+	{photos.map((photo, index) => (
+		<figure class="piece" style={pieceStyle(photo, index)}>
 			<Image {...pieceImage(photo)} alt={photo.alt} priority src={photo.src} />
 			<figcaption class:list={[photo.captionAlign]}>{photo.caption}</figcaption>
 		</figure>
 	))}
 	{/* Repeats the page heading, so screen readers skip it. */}
-	<div aria-hidden="true" class="piece note" style={pieceStyle(note)}>
+	<div
+		aria-hidden="true"
+		class="piece note"
+		style={pieceStyle(note, photos.length)}
+	>
 		{note.lines.map(({ lang, text }, index) => (
 			<span class="line" lang={lang}>
 				{text}
@@ -37,13 +45,16 @@ const { note, photos, stamps } = Astro.props;
 			</span>
 		))}
 	</div>
-	{stamps.map((stamp) => (
-		<div class="piece stamp" style={pieceStyle(stamp)}>
+	{stamps.map((stamp, index) => (
+		<div
+			class="piece stamp"
+			style={pieceStyle(stamp, photos.length + 1 + index)}
+		>
 			<Image {...pieceImage(stamp)} alt="" loading="eager" src={stamp.src} />
 		</div>
 	))}
 </div>
-
+<script is:inline set:html={script.code} />
 <style>
 	/* cqw is 1% of the collage's width, so it scales as one picture. */
 	.collage {
@@ -137,6 +148,38 @@ const { note, photos, stamps } = Astro.props;
 	.stamp {
 		filter: drop-shadow(0 2px 3px rgb(0 0 0 / 24%));
 		pointer-events: none;
+	}
+
+	/* The pieces are put down one by one: photos and note, then stamps. */
+	@media (prefers-reduced-motion: no-preference) {
+		.piece {
+			animation: put-down 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+			animation-delay: calc(var(--order) * 70ms);
+		}
+
+		.stamp {
+			animation-name: stamp;
+			animation-duration: 0.35s;
+		}
+
+		.collage[data-waiting] .piece {
+			animation-play-state: paused;
+		}
+	}
+
+	@keyframes put-down {
+		from {
+			opacity: 0;
+			rotate: calc(var(--turn) * -0.5);
+			translate: 0 4cqw;
+		}
+	}
+
+	@keyframes stamp {
+		from {
+			opacity: 0;
+			scale: 1.35;
+		}
 	}
 
 	@media (width <= 520px) {

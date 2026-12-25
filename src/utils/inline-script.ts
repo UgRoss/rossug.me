@@ -23,7 +23,7 @@ const bundles = new Map<string, ReturnType<typeof bundle>>();
  * that has to happen before the page is drawn. Astro's own scripts run after.
  * Pass the hash to Astro.csp, or the browser will refuse the script.
  */
-export const inlineScript = (name: 'notes' | 'posts' | 'theme') => {
+export const inlineScript = (name: 'collage' | 'notes' | 'posts' | 'theme') => {
 	const known = import.meta.env.DEV ? undefined : bundles.get(name);
 	const script = known ?? bundle(name);
 	bundles.set(name, script);

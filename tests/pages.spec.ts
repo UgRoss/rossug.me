@@ -18,7 +18,8 @@ for (const path of pages) {
 		test(`${path} has no accessibility violations in ${colorScheme}`, async ({
 			page,
 		}) => {
-			await page.emulateMedia({ colorScheme });
+			// Text that is still fading in has no contrast to measure.
+			await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 			await page.goto(path);
 			const { violations } = await new AxeBuilder({ page }).analyze();
 			expect(violations).toEqual([]);
