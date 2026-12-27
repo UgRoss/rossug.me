@@ -21,6 +21,7 @@
     "test:e2e": "playwright test",
     "unused": "knip",
     "links": "linkinator dist --recurse --skip \"^https?://(?!localhost|127\\.0\\.0\\.1)\"",
+    "books:preview": "node scripts/preview-books.ts",
     "deploy:check": "wrangler deploy --dry-run",
     "validate": "pnpm format:check && pnpm lint && pnpm check && pnpm test && pnpm unused && pnpm build && pnpm links",
     "prepare": "lefthook install"

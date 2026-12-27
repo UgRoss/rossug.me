@@ -32,6 +32,9 @@ read it before adding a dependency.
   never through `getCollection` directly. ESLint enforces this.
 - Content lives in `content/`, not `src/`. Posts are `.mdx`, so their images can
   zoom; Notes can be `.md`.
+- To add or change a book on the Reading page, follow
+  `.claude/skills/add-book/SKILL.md`. `content/books.ts` is the only list of books;
+  the design's mockup is a copy of it.
 - Use the words in `CONTEXT.md` in code and content.
 
 ## Styling
