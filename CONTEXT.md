@@ -44,8 +44,16 @@ The page listing hardware, software and how they are set up. Its heading reads
 "Setup"; everywhere else it is Uses.
 _Avoid_: Gear
 
-**Colophon**:
-The page crediting the typefaces, photos and influences behind the site.
+**Reading**:
+The page listing every finished Book by year.
+
+**Book**:
+A book Ross has finished, with one category and usually a rating.
+
+**Shelf**:
+The pile at the top of Reading: the four latest Books, each with a small line
+drawing of what it is about. Purely decorative.
+_Avoid_: Pile, stack
 
 **Card**:
 The image shown when a page is shared, drawn from its title at build time.

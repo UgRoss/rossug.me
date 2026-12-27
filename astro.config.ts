@@ -35,7 +35,7 @@ export default defineConfig({
 			provider,
 			styles: ['normal'],
 			subsets: ['latin', 'cyrillic'],
-			weights: [400, 600],
+			weights: [400, 500, 600],
 		},
 	],
 	// Markdown images get a srcset too.

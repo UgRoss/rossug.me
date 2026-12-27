@@ -6,7 +6,7 @@ const paths = [
 	'/posts/newest/',
 	'/notes/?page=2',
 	'/uses/',
-	'/colophon/',
+	'/reading/',
 ];
 
 for (const path of paths) {

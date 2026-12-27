@@ -115,7 +115,7 @@ test('one highlight follows keyboard focus and leaves with it', async ({
 			list.evaluate((el) => (el as HTMLElement).style.getPropertyValue('--y')),
 		)
 		.toBe(top);
-	await page.getByRole('link', { name: 'Colophon' }).focus();
+	await page.getByRole('link', { name: 'RSS' }).focus();
 	await expect(list).not.toHaveClass(/is-on/);
 });
 

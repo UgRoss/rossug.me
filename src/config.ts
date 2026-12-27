@@ -4,6 +4,8 @@ export const site = {
 	language: 'en',
 	name: 'Ross Ugryniuk',
 	tagline: 'Posts on frontend, and life off-screen.',
+	/** Of the home page. Other pages add the name to their own. */
+	title: 'Ross Ugryniuk, frontend engineer',
 	url: 'https://rossug.me',
 };
 

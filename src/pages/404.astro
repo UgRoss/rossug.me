@@ -1,15 +1,37 @@
 ---
-import Intro from '@/components/Intro.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Base from '@/layouts/Base.astro';
 ---
 
-<Base description="This page does not exist." noindex title="Page not found">
-	<PageHeader kicker="404" title="Page not found" />
-	<Intro>
-		<p>
-			Try the <a href="/posts/">posts</a> or the <a href="/notes/">notes</a>, or
-			go to the <a href="/">home page</a>.
-		</p>
-	</Intro>
+<Base bare noindex title="Page not found">
+	<div class="alone">
+		<PageHeader title="Page not found">
+			<span>
+				The link may be old, or I moved something. Try the{' '}
+				<a class="link" href="/">
+					home page
+				</a>
+				,{' '}
+				<a class="link" href="/posts/">
+					posts
+				</a>{' '}
+				or{' '}
+				<a class="link" href="/notes/">
+					notes
+				</a>
+				.
+			</span>
+		</PageHeader>
+	</div>
 </Base>
+
+<style>
+	/* A little above the middle. */
+	.alone {
+		display: grid;
+		align-content: center;
+		box-sizing: border-box;
+		min-height: 100svh;
+		padding-bottom: 16svh;
+	}
+</style>

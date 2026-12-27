@@ -103,6 +103,7 @@ describe.each<Theme>(['light', 'dark'])('%s theme', (theme) => {
 		['accent', 'bg'],
 		['accent', 'surface'],
 		['green', 'surface'],
+		['ink', 'paper'],
 	])('%s text on %s meets AA', (text, background) => {
 		expect(ratio(text, background)).toBeGreaterThanOrEqual(TEXT);
 	});

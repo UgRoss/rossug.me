@@ -6,7 +6,7 @@ const pages = [
 	'/posts/',
 	'/notes/',
 	'/uses/',
-	'/colophon/',
+	'/reading/',
 	'/posts/newest/',
 	'/notes/?tag=git',
 	'/notes/switch/',
@@ -26,6 +26,19 @@ for (const path of pages) {
 		});
 	}
 }
+
+test('the menu fits on one line of a phone', async ({ page }) => {
+	await page.setViewportSize({ height: 800, width: 360 });
+	await page.goto('/');
+	const nav = page.getByRole('navigation', { name: 'Main' });
+	const middles = await nav.locator('a, button').evaluateAll((items) =>
+		items.map((item) => {
+			const { bottom, top } = item.getBoundingClientRect();
+			return Math.round((top + bottom) / 20);
+		}),
+	);
+	expect(new Set(middles).size).toBe(1);
+});
 
 test('data-theme overrides the system theme', async ({ page }) => {
 	const background = () =>
@@ -138,4 +151,11 @@ test('unknown addresses get the 404 page', async ({ page }) => {
 		'noindex',
 	);
 	await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+	// Only the text, with links to go on from.
+	await expect(page.getByRole('main')).toContainText(
+		'Try the home page, posts or notes.',
+	);
+	await expect(page.getByRole('navigation')).toHaveCount(0);
+	await expect(page.getByRole('contentinfo')).toHaveCount(0);
+	await expect(page.getByRole('main').getByRole('link')).toHaveCount(3);
 });

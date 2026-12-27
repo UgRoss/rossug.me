@@ -63,3 +63,15 @@ for (const [path, type] of [
 		}
 	});
 }
+
+for (const [path, title] of [
+	['/', 'Ross Ugryniuk, frontend engineer'],
+	['/posts/', 'Posts · Ross Ugryniuk'],
+	['/uses/', 'Setup · Ross Ugryniuk'],
+	['/missing/', 'Page not found · Ross Ugryniuk'],
+] as const) {
+	test(`${path} is titled "${title}"`, async ({ page }) => {
+		await page.goto(path);
+		await expect(page).toHaveTitle(title);
+	});
+}

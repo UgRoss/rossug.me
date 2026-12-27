@@ -3,7 +3,7 @@ import NoteList from '@/components/NoteList.astro';
 import PageHeader from '@/components/PageHeader.astro';
 import Pager from '@/components/Pager.astro';
 import Search from '@/components/Search.astro';
-import { perPage, site } from '@/config';
+import { perPage } from '@/config';
 import Base from '@/layouts/Base.astro';
 import { getNotes } from '@/utils/collections';
 import { noteRow } from '@/utils/entries';
@@ -16,12 +16,11 @@ const tags = [...new Set(notes.map(({ data }) => data.tag))];
 ---
 
 <Base
-	description={`Small things ${site.name} learned day to day.`}
+	description="Small things I learned and don’t want to forget."
 	title="Notes"
 >
 	<PageHeader
-		kicker="today i learned"
-		lede="Small notes I don't want to forget — one line, one lesson, no polish required."
+		lede="Small things I learned and don’t want to forget. One lesson each, no polish required."
 		title="Notes"
 	/>
 	<section>

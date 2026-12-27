@@ -24,6 +24,12 @@
 	--printFg: #575d68;
 	--note: #fdf6df;
 	--noteFg: #22409c;
+
+	/* The books on the shelf: blue ink on paper, and the other way round. */
+	--ink: light-dark(#1c3f86, #efe6d2);
+	--paper: light-dark(#f6f0e1, #1a2a4f);
+	--shade: light-dark(#1c3f86, rgb(239 230 210 / 38%));
+	--board: light-dark(#1c3f86, #6f8fdc);
 	--text-xs: 0.75rem;
 	--text-sm: 0.8125rem;
 	--text-md: 0.9375rem;

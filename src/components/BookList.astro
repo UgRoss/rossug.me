@@ -1,0 +1,113 @@
+---
+import { type Book, byYear } from '@/utils/books';
+
+import Tag from './Tag.astro';
+
+interface Props {
+	/** Latest first. */
+	books: Book[];
+}
+
+const { books } = Astro.props;
+---
+
+{byYear(books).map(({ books, year }) => (
+	<>
+		<h2>{year}</h2>
+		<ul class="books">
+			{books.map(({ author, category, lang, rating, title }) => (
+				<li>
+					<span class="book">
+						<cite lang={lang}>{title}</cite>{' '}
+						<span class="author" lang={lang}>
+							{author}
+						</span>
+					</span>
+					<Tag>{category}</Tag>
+					<span class="date">
+						{rating && (
+							<>
+								<span class="sr-only">rated </span>
+								{rating}/5
+							</>
+						)}
+					</span>
+				</li>
+			))}
+		</ul>
+	</>
+))}
+<p>
+	<span aria-hidden="true">20…</span>
+	<span class="sr-only">Earlier books are not listed</span>
+</p>
+
+<style>
+	h2,
+	p {
+		margin: var(--space-6) 0 var(--space-2);
+		font: 600 var(--text-h2) / 1.4 var(--font-mono);
+	}
+
+	h2:first-child {
+		margin-top: 0;
+	}
+
+	/* A year left unfinished: there were earlier books, but nobody kept count. */
+	p {
+		margin-bottom: 0;
+		color: var(--fgMuted);
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		line-height: 1.5;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding-block: var(--space-1);
+	}
+
+	.book {
+		flex: 1;
+		min-width: 0;
+	}
+
+	cite {
+		font-style: normal;
+		font-weight: 500;
+	}
+
+	.author {
+		margin-left: var(--space-1);
+		color: var(--fgMuted);
+		font-size: var(--text-md);
+	}
+
+	.date {
+		min-width: 2rem;
+		text-align: right;
+	}
+
+	@media (width <= 520px) {
+		li {
+			align-items: flex-start;
+			padding-block: var(--space-2);
+		}
+
+		.author {
+			display: block;
+			margin: 0;
+		}
+
+		/* Level with the tag. */
+		.date {
+			padding-top: 3px;
+		}
+	}
+</style>

@@ -13,9 +13,12 @@ import { showDrafts } from '@/utils/collections';
 import { cspHash, inlineScript } from '@/utils/inline-script';
 
 interface Props {
+	/** Leaves out the menu and the footer. */
+	bare?: boolean;
 	/** A link preview card from src/pages/og, for pages without an image. */
 	card?: string;
-	description: string;
+	/** Only pages that search engines skip can do without. */
+	description?: string;
 	/** Shown in link previews in place of the site's own card. */
 	image?: ImageMetadata;
 	/** For pages that search engines should not list. */
@@ -26,7 +29,14 @@ interface Props {
 	title?: string;
 }
 
-const { card = 'site', description, image, published, title } = Astro.props;
+const {
+	bare = false,
+	card = 'site',
+	description,
+	image,
+	published,
+	title,
+} = Astro.props;
 // Previews show drafts, so search engines stay out of all of them.
 const noindex = showDrafts || Astro.props.noindex;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -57,15 +67,15 @@ Astro.csp?.insertStyleHash(cspHash(pageFade));
 	<head>
 		<meta charset="utf-8" />
 		<meta content="width=device-width, initial-scale=1" name="viewport" />
-		<title>{title ? `${title} | ${site.name}` : site.name}</title>
-		<meta content={description} name="description" />
+		<title>{title ? `${title} · ${site.name}` : site.title}</title>
+		{description && <meta content={description} name="description" />}
 		{noindex ? (
 			<meta content="noindex" name="robots" />
 		) : (
 			<link href={canonical} rel="canonical" />
 		)}
-		<meta content={title ?? site.name} property="og:title" />
-		<meta content={description} property="og:description" />
+		<meta content={title ?? site.title} property="og:title" />
+		{description && <meta content={description} property="og:description" />}
 		<meta content={canonical} property="og:url" />
 		<meta content={site.name} property="og:site_name" />
 		<meta content={published ? 'article' : 'website'} property="og:type" />
@@ -115,15 +125,17 @@ Astro.csp?.insertStyleHash(cspHash(pageFade));
 		<script is:inline set:html={themeScript.code} />
 	</head>
 	<body>
-		<a class="skip" href="#main">
-			Skip to content
-		</a>
+		{!bare && (
+			<a class="skip" href="#main">
+				Skip to content
+			</a>
+		)}
 		<div class="frame">
-			<Nav />
+			{!bare && <Nav />}
 			<main id="main" tabindex="-1">
 				<slot />
 			</main>
-			<Footer />
+			{!bare && <Footer />}
 		</div>
 	</body>
 </html>

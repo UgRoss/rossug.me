@@ -2,7 +2,6 @@
 import { site } from '@/config';
 
 const year = new Date().getFullYear();
-const isColophon = Astro.url.pathname === '/colophon/';
 ---
 
 <footer>
@@ -12,9 +11,6 @@ const isColophon = Astro.url.pathname === '/colophon/';
 	<nav aria-label="Footer">
 		<a href="/rss.xml">RSS</a>
 		<a href={site.github}>GitHub</a>
-		<a aria-current={isColophon ? 'page' : undefined} href="/colophon/">
-			Colophon
-		</a>
 	</nav>
 </footer>
 
@@ -33,10 +29,6 @@ const isColophon = Astro.url.pathname === '/colophon/';
 	nav {
 		display: flex;
 		gap: clamp(14px, 4.4vw, 20px);
-	}
-
-	a[aria-current] {
-		color: var(--fg);
 	}
 
 	@media (hover: hover) {

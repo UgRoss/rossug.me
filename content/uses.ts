@@ -41,17 +41,36 @@ export const photos: {
 ];
 
 export const hardware = [
-	{ label: 'Keyboard', value: 'Split ortho, tactile switches' },
-	{ label: 'Machine', value: 'M-series MacBook Pro' },
-	{ label: 'Monitor', value: '32" 4K' },
-	{ label: 'Mouse', value: 'Vertical ergonomic' },
-	{ label: 'Desk', value: 'Sit-stand, rebuilt three times' },
+	{ label: 'Computer', value: 'MacBook Pro' },
+	{ label: 'Monitor', value: 'Gigabyte 32″ 4K with KVM' },
+	{ label: 'Monitor light', value: 'Xiaomi light bar' },
+	{
+		label: 'Current keyboard',
+		url: 'https://github.com/UgRoss/zmk-sofle',
+		value: 'Low-profile Sofle v2, silent tactile switches',
+	},
+	{ label: 'Mouse', value: 'Logitech MX Master 3 and an Apple trackpad' },
+	{ label: 'Headphones', value: 'Sony XM5 at home, AirPods Pro elsewhere' },
+	{ label: 'Desk', value: 'FlexiSpot E7 Pro with an IKEA tabletop' },
+];
+
+export const gaming = [
+	{ label: 'Console', value: 'PS5' },
+	{ label: 'Headset', value: 'SteelSeries Arctis Nova 5' },
 ];
 
 export const software = [
 	{ label: 'Editor', url: 'https://zed.dev', value: 'Zed' },
 	{ label: 'Terminal', url: 'https://ghostty.org', value: 'Ghostty' },
 	{ label: 'Shell', url: 'https://starship.rs', value: 'zsh + starship' },
-	{ label: 'Browser', url: 'https://arc.net', value: 'Arc' },
+	{ label: 'Browser', value: 'Safari every day, Chrome for development' },
+	{ label: 'Launcher', url: 'https://www.raycast.com', value: 'Raycast' },
+	{ label: 'Mouseless', url: 'https://www.homerow.app', value: 'Homerow' },
 	{ label: 'Notes', url: 'https://obsidian.md', value: 'Obsidian' },
+	{
+		label: 'To-dos',
+		url: 'https://culturedcode.com/things/',
+		value: 'Things 3',
+	},
+	{ label: 'Passwords', url: 'https://bitwarden.com', value: 'Bitwarden' },
 ];

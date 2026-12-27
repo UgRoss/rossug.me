@@ -1,0 +1,114 @@
+---
+import { type Book, onShelf } from '@/utils/books';
+
+interface Props {
+	/** All of them, latest first. */
+	books: Book[];
+}
+
+const { books } = Astro.props;
+---
+
+{/* BookList has the same books, so screen readers skip this. */}
+<ul aria-hidden="true" class="shelf">
+	{onShelf(books).map(({ author, drawing: Drawing, lang, title }) => (
+		<li lang={lang}>
+			{Drawing && <Drawing />}
+			<cite>{title}</cite>
+			<span class="author">{author}</span>
+		</li>
+	))}
+</ul>
+
+<style>
+	ul {
+		max-width: 35rem;
+		margin: var(--space-6) 0 var(--space-11);
+		padding: 0;
+		border-bottom: 3px solid var(--board);
+		list-style: none;
+	}
+
+	/* Ink on paper: a rule near each end and engraved shading along the bottom.
+	   Size and place come from the position, so any book fits anywhere. */
+	li {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		box-sizing: border-box;
+		min-height: 44px;
+		margin: 2px 92px 0 30px;
+		padding: 4px 26px 12px;
+		border: 1.5px solid var(--ink);
+		border-radius: 3px;
+		background:
+			linear-gradient(
+				90deg,
+				transparent 7px,
+				var(--ink) 7px 8px,
+				transparent 8px calc(100% - 9px),
+				var(--ink) calc(100% - 9px) calc(100% - 8px),
+				transparent 0
+			),
+			repeating-linear-gradient(90deg, var(--shade) 0 1px, transparent 1px 3px)
+				0 100% / 100% 8px no-repeat,
+			var(--paper);
+		color: var(--ink);
+	}
+
+	li:nth-child(2) {
+		margin-inline: 12px 128px;
+	}
+
+	li:nth-child(3) {
+		min-height: 54px;
+		margin-inline: 22px 58px;
+	}
+
+	li:nth-child(4) {
+		min-height: 48px;
+		margin-inline: 4px 8px;
+	}
+
+	li :global(svg) {
+		flex: none;
+		width: 26px;
+		height: 26px;
+	}
+
+	cite {
+		font: 500 var(--text-sm) / 1.35 var(--font-mono);
+	}
+
+	.author {
+		flex: none;
+		margin-left: auto;
+		font: 0.6875rem / 1.2 var(--font-mono);
+	}
+
+	@media (width <= 520px) {
+		li {
+			margin-inline: 14px 34px;
+		}
+
+		li:nth-child(2) {
+			margin-inline: 6px 52px;
+		}
+
+		li:nth-child(3) {
+			margin-inline: 10px 20px;
+		}
+
+		li:nth-child(4) {
+			margin-inline: 0;
+		}
+
+		cite {
+			font-size: var(--text-xs);
+		}
+
+		.author {
+			display: none;
+		}
+	}
+</style>

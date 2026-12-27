@@ -2,7 +2,7 @@
 import Collage from '@/components/Collage.astro';
 import Intro from '@/components/Intro.astro';
 import PostList from '@/components/PostList.astro';
-import { perPage, site } from '@/config';
+import { perPage } from '@/config';
 import Base from '@/layouts/Base.astro';
 import { getPosts } from '@/utils/collections';
 import { postRow } from '@/utils/entries';
@@ -13,9 +13,7 @@ import Body from '../../content/intro.mdx';
 const posts = (await getPosts()).slice(0, perPage.home);
 ---
 
-<Base
-	description={`${site.name}, frontend engineer in Spain. Posts, short notes, and the tools I use.`}
->
+<Base description="Frontend engineer working with React and TypeScript. Ukrainian, living in Spain.">
 	<header>
 		<Collage {...collage} />
 		<h1>
@@ -32,7 +30,7 @@ const posts = (await getPosts()).slice(0, perPage.home);
 		</Intro>
 	</header>
 	<section>
-		<h2>Posts</h2>
+		<h2>Latest posts</h2>
 		<PostList rows={posts.map(postRow)} />
 	</section>
 </Base>
