@@ -42,7 +42,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-unused-imports": "^4.4.1",
-    "knip": "^6.57.0",
+    "knip": "^6.59.0",
     "lefthook": "^2.3.3",
     "linkinator": "^8.1.0",
     "prettier": "^3.10.3",
